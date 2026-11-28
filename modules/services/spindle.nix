@@ -1,11 +1,5 @@
 {self, ...}: {
-  flake.modules.nixos.spindle = {
-    inputs,
-    config,
-    pkgs,
-    lib,
-    ...
-  }: {
+  flake.modules.nixos.spindle = { inputs, config, pkgs, ... }: {
     services.navidrome.withPlugins = _: [
       inputs.nix-assets.packages.${pkgs.stdenv.hostPlatform.system}.spindle
     ];
