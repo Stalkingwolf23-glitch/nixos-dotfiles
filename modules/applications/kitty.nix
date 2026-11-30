@@ -6,7 +6,7 @@
 
       settings = {
         background_blur = 5;
-        background_opacity = "0.75";
+        background_opacity = "0.9";
         cursor_trail = "1";
         confirm_os_window_close = "0";
 
