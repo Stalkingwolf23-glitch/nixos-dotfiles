@@ -1,25 +1,25 @@
 let
   root = ''
-  (function()
-      local file = vim.api.nvim_buf_get_name(0)
-      if vim.bo.buftype ~= "" or file == "" then
-        return vim.fn.getcwd()
-    end
-      return vim.fs.root(0, ".git")
-        or vim.fs.root(0, "flake.nix")
-        or vim.fs.dirname(file)
-    end)()
+    (function()
+        local file = vim.api.nvim_buf_get_name(0)
+        if vim.bo.buftype ~= "" or file == "" then
+          return vim.fn.getcwd()
+      end
+        return vim.fs.root(0, ".git")
+          or vim.fs.root(0, "flake.nix")
+          or vim.fs.dirname(file)
+      end)()
   '';
 in {
   vim = {
     utility.snacks-nvim = {
       enable = true;
       setupOpts = {
-	      input.enabled = true;
-	      notifier.enabled = true;
-	      notifier.timeout = 3000;
-	      bigfile.enabled = true;
-	      quickfile.enabled = true;
+        input.enabled = true;
+        notifier.enabled = true;
+        notifier.timeout = 3000;
+        bigfile.enabled = true;
+        quickfile.enabled = true;
         scroll.enabled = true;
         picker = {
           enabled = true;
@@ -82,7 +82,7 @@ in {
         desc = "Search file contents";
       }
       {
-        mode = ["n" "x"];
+        mode = [ "n" "x" ];
         key = "<leader>fc";
         action = "<cmd>lua Snacks.picker.grep_word()<CR>";
         desc = "Search word or selection";

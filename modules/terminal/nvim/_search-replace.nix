@@ -10,7 +10,7 @@
 
     keymaps = [
       {
-        mode = ["n" "x"];
+        mode = [ "n" "x" ];
         key = "<leader>fR";
         action = ":GrugFar<CR>";
         desc = "Search and replace";

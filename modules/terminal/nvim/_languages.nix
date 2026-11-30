@@ -1,9 +1,16 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   vim = {
     treesitter = {
       enable = true;
       grammars = with pkgs.vimPlugins.nvim-treesitter.grammarPlugins; [
-        nix bash lua json yaml toml markdown markdown_inline
+        nix
+        bash
+        lua
+        json
+        yaml
+        toml
+        markdown
+        markdown_inline
       ];
     };
     lsp = {
@@ -25,13 +32,13 @@
       };
 
       servers = {
-		nixd.filetypes = ["nix"];
-		lua-language-server.filetypes = ["lua"];
-		bash-language-server.filetypes = ["sh" "bash"];
-		vscode-json-language-server.filetypes = ["json" "jsonc"];
-		yaml-language-server.filetypes = ["yaml" "yaml.docker-compose" "yaml.gitlab"];
-		taplo.filetypes = ["toml"];
-		marksman.filetypes = ["markdown" "markdown.mdx"];
+        nixd.filetypes = [ "nix" ];
+        lua-language-server.filetypes = [ "lua" ];
+        bash-language-server.filetypes = [ "sh" "bash" ];
+        vscode-json-language-server.filetypes = [ "json" "jsonc" ];
+        yaml-language-server.filetypes = [ "yaml" "yaml.docker-compose" "yaml.gitlab" ];
+        taplo.filetypes = [ "toml" ];
+        marksman.filetypes = [ "markdown" "markdown.mdx" ];
 
         nixd.settings.nixd = {
           nixpkgs.expr = ''(builtins.getFlake "/home/stalkingwolf/local/nixos").nixosConfigurations.cocytus.pkgs'';
