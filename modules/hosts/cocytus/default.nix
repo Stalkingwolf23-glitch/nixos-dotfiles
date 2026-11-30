@@ -27,6 +27,7 @@
       cocytus-hardware-configuration
       copyparty-mount
       hermes-desktop
+      nvim
     ];
 
     system.stateVersion = "26.05";

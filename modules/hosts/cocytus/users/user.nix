@@ -5,7 +5,6 @@
 }: {
   flake.modules.homeManager.cocytus-user = {
     imports = with self.modules.homeManager; [
-      zed
       desktop
       applications
       compositor
