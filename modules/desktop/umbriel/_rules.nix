@@ -59,7 +59,7 @@
         default_workspace = "Browser";
       }
       {
-        match.app_id = ["org.musicbrainz.Picard" "hermes" "sonora"];
+        match.app_id = [ "org.musicbrainz.Picard" "hermes" ];
         opacity = 0.9;
       }
     ];
