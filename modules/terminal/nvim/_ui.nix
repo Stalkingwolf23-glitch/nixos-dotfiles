@@ -57,6 +57,11 @@
 
     tabline.nvimBufferline = {
       enable = true;
+      mappings = {
+        cycleNext = "]b";
+        cyclePrevious = "[b";
+        closeCurrent = "<leader>q";
+      };
       setupOpts.options = {
         mode = "buffers";
         numbers = "none";
