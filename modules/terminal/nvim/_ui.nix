@@ -68,9 +68,9 @@
         hover.enabled = true;
 
         get_element_icon = lib.generators.mkLuaInline ''
-          			function(element)
-          				return require("mini.icons").get("file", element.path)
-          			end
+          function(element)
+            return require("mini.icons").get("file", element.path)
+          end
         '';
       };
     };
