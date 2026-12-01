@@ -71,6 +71,12 @@
           action = "p`[v`]=";
           desc = "Paste and reindent";
         }
+        {
+          mode = "n";
+          key = "<Esc>";
+          action = "<cmd>nohlsearch<CR><Esc>";
+          desc = "Clear search highlights";
+        }
       ]
       ++ map (key: {
         mode = [ "n" "x" ];
