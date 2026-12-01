@@ -41,7 +41,6 @@
       softtabstop = -1;
       shiftround = true;
       autoindent = true;
-      smartindent = true;
 
       # search & substitution
       inccommand = "split";
