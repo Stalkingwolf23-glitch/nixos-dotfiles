@@ -55,11 +55,18 @@
       };
     };
 
-    diagnostics.config = {
-      underline = true;
-      signs = true;
-      severity_sort = true;
-      update_in_insert = true;
+    diagnostics = {
+      enable = true;
+      config = {
+        virtual_text = {
+          spacing = 2;
+          prefix = "●";
+        };
+        underline = true;
+        signs = true;
+        severity_sort = true;
+        update_in_insert = true;
+      };
     };
   };
 }
