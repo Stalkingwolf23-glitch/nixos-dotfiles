@@ -1,4 +1,4 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   imports = [
     inputs.nix-assets.homeManagerModules.noctalia-templates
   ];

@@ -68,9 +68,9 @@
   tool_prefix = "┊";
 
   spinner = {
-    waiting_faces = ["·"];
-    thinking_faces = ["·" "∙" "●" "∙"];
-    thinking_verbs = ["working"];
+    waiting_faces = [ "·" ];
+    thinking_faces = [ "·" "∙" "●" "∙" ];
+    thinking_verbs = [ "working" ];
     wings = [];
   };
 }

@@ -1,5 +1,5 @@
-{self, ...}: {
-  flake.modules.homeManager.tools = {pkgs, ...}: {
+{ self, ... }: {
+  flake.modules.homeManager.tools = { pkgs, ... }: {
     home.packages = with pkgs; [
       gallery-dl
       cava
@@ -31,8 +31,8 @@
     };
 
     programs.atuin = {
-	    enable = true;
-	    enableZshIntegration = true;
+      enable = true;
+      enableZshIntegration = true;
     };
   };
 
@@ -40,11 +40,11 @@
     self.modules.homeManager.tools
   ];
 
-  flake.modules.nixos.tools-preservation = {user, ...}: {
+  flake.modules.nixos.tools-preservation = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
-      directories = [".local/state/lazygit"];
+      directories = [ ".local/state/lazygit" ];
     };
   };
 
-  flake.modules.nixos.preservation.imports = [self.modules.nixos.tools-preservation];
+  flake.modules.nixos.preservation.imports = [ self.modules.nixos.tools-preservation ];
 }

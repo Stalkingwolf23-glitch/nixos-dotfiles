@@ -1,24 +1,24 @@
-{self, ...}: {
+{ self, ... }: {
   pins = {
-	  zen-browser = {
-	    url = "https://github.com/0xc000022070/zen-browser-flake";
-	    ref = "beta";
-	    follows = {
-	      nixpkgs = "nixpkgs";
-	      home-manager = "home-manager";
-	    };
-	  };
-	  betterfox = {
-	    url = "https://github.com/yokoffing/Betterfox";
-	    flake = false;
-	  };
-	  catppuccin-zen-sine = {
-	    url = "https://github.com/Cole-Abbott/catppuccin-zen-sine";
-	    flake = false;
-	  };
+    zen-browser = {
+      url = "https://github.com/0xc000022070/zen-browser-flake";
+      ref = "beta";
+      follows = {
+        nixpkgs = "nixpkgs";
+        home-manager = "home-manager";
+      };
+    };
+    betterfox = {
+      url = "https://github.com/yokoffing/Betterfox";
+      flake = false;
+    };
+    catppuccin-zen-sine = {
+      url = "https://github.com/Cole-Abbott/catppuccin-zen-sine";
+      flake = false;
+    };
   };
 
-  flake.modules.homeManager.zen = {inputs, ...}: {
+  flake.modules.homeManager.zen = { inputs, ... }: {
     imports = [
       inputs.zen-browser.homeModules.beta
       ./_bookmarks.nix
@@ -36,13 +36,13 @@
     programs.zen-browser.enable = true;
   };
 
-  flake.modules.homeManager.applications.imports = [self.modules.homeManager.zen];
+  flake.modules.homeManager.applications.imports = [ self.modules.homeManager.zen ];
 
-  flake.modules.nixos.zen-preservation = {user, ...}: {
+  flake.modules.nixos.zen-preservation = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
-      directories = [".config/zen"];
+      directories = [ ".config/zen" ];
     };
   };
 
-  flake.modules.nixos.preservation.imports = [self.modules.nixos.zen-preservation];
+  flake.modules.nixos.preservation.imports = [ self.modules.nixos.zen-preservation ];
 }

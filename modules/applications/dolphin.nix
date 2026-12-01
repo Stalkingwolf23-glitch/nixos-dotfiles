@@ -1,5 +1,5 @@
-{self, ...}: {
-  flake.modules.homeManager.dolphin = {pkgs, ...}: {
+{ self, ... }: {
+  flake.modules.homeManager.dolphin = { pkgs, ... }: {
     nixpkgs.config = {
       allowUnfree = true;
       allowUnfreePredicate = _: true;
@@ -473,9 +473,9 @@
     '';
   };
 
-  flake.modules.homeManager.applications.imports = [self.modules.homeManager.dolphin];
+  flake.modules.homeManager.applications.imports = [ self.modules.homeManager.dolphin ];
 
-  flake.modules.nixos.dolphin-preservation = {user, ...}: {
+  flake.modules.nixos.dolphin-preservation = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [
         ".local/share/dolphin/view_properties"
@@ -484,5 +484,5 @@
     };
   };
 
-  flake.modules.nixos.preservation.imports = [self.modules.nixos.dolphin-preservation];
+  flake.modules.nixos.preservation.imports = [ self.modules.nixos.dolphin-preservation ];
 }

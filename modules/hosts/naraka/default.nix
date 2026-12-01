@@ -30,24 +30,24 @@
     };
 
     users.users.${user} = {
-      extraGroups = ["wheel"];
+      extraGroups = [ "wheel" ];
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBgaw6BukZP98yFopZ0pQMOh/JoP/CSBb+X/jwlPFhTt stalkingwolf@cocytus"
       ];
     };
     security.sudo.wheelNeedsPassword = false;
-    boot.kernelParams = ["zfs.zfs_arc_max=2147483648"];
+    boot.kernelParams = [ "zfs.zfs_arc_max=2147483648" ];
     zramSwap.enable = true;
   };
 
   flake.nixosConfigurations.naraka = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
-    specialArgs = {inherit inputs user;};
+    specialArgs = { inherit inputs user; };
     modules = [
       self.modules.nixos.naraka
       {
         home-manager.users.${user} = {
-          imports = [self.modules.homeManager.hermes];
+          imports = [ self.modules.homeManager.hermes ];
           home.stateVersion = "26.11";
         };
       }

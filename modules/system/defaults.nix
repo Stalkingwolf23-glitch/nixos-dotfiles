@@ -1,4 +1,4 @@
-{self, ...}: {
+{ self, ... }: {
   flake.modules.nixos.defaults = {
     pkgs,
     inputs,
@@ -25,5 +25,5 @@
     };
   };
 
-  flake.modules.nixos.common.imports = [self.modules.nixos.defaults];
+  flake.modules.nixos.common.imports = [ self.modules.nixos.defaults ];
 }

@@ -14,10 +14,10 @@
     pkgs,
     ...
   }: {
-    imports = [inputs.umbriel.nixosModules.default];
+    imports = [ inputs.umbriel.nixosModules.default ];
 
     config = lib.mkIf (config.compositor == "umbriel") {
-      nix.settings.extra-substituters = ["https://umbriel.cachix.org"];
+      nix.settings.extra-substituters = [ "https://umbriel.cachix.org" ];
       nix.settings.extra-trusted-public-keys = [
         "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
       ];
@@ -36,7 +36,7 @@
     };
   };
 
-  flake.modules.nixos.compositor.imports = [self.modules.nixos.umbriel];
+  flake.modules.nixos.compositor.imports = [ self.modules.nixos.umbriel ];
 
   flake.modules.homeManager.umbriel = {
     lib,
@@ -66,5 +66,5 @@
     };
   };
 
-  flake.modules.homeManager.compositor.imports = [self.modules.homeManager.umbriel];
+  flake.modules.homeManager.compositor.imports = [ self.modules.homeManager.umbriel ];
 }

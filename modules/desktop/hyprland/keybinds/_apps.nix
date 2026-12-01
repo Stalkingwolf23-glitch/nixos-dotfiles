@@ -1,9 +1,10 @@
-{config, ...}: let
+{ config, ... }:
+let
   hyprLua = config.hyprland.hyprLua;
   mainMod = config.hyprland.mainMod;
-  bind = key: dispatcher: {_args = [key (hyprLua dispatcher)];};
+  bind = key: dispatcher: { _args = [ key (hyprLua dispatcher) ]; };
 
-  bindOpts = key: dispatcher: opts: {_args = [key (hyprLua dispatcher) (hyprLua opts)];};
+  bindOpts = key: dispatcher: opts: { _args = [ key (hyprLua dispatcher) (hyprLua opts) ]; };
 in {
   wayland.windowManager.hyprland.settings.bind = [
     # Main apps

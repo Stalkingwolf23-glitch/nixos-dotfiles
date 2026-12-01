@@ -1,4 +1,4 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   programs.zen-browser.profiles."default" = {
     settings = {
       "catppuccin.sine.flavor" = "mocha";

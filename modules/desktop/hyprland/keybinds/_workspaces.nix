@@ -1,4 +1,5 @@
-{config, ...}: let
+{ config, ... }:
+let
   hyprLua = config.hyprland.hyprLua;
   mainMod = config.hyprland.mainMod;
   bind = key: dispatcher: {

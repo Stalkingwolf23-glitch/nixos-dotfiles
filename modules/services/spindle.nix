@@ -1,5 +1,10 @@
-{self, ...}: {
-  flake.modules.nixos.spindle = { inputs, config, pkgs, ... }: {
+{ self, ... }: {
+  flake.modules.nixos.spindle = {
+    inputs,
+    config,
+    pkgs,
+    ...
+  }: {
     services.navidrome.withPlugins = _: [
       inputs.nix-assets.packages.${pkgs.stdenv.hostPlatform.system}.spindle
     ];
@@ -8,8 +13,8 @@
 
       containers.spindle = {
         image = "ghcr.io/xmorose/spindle:0.4.3";
-        ports = ["127.0.0.1:3590:3590"];
-        environmentFiles = [config.security.nix-secrets.secrets.spindle-env.path];
+        ports = [ "127.0.0.1:3590:3590" ];
+        environmentFiles = [ config.security.nix-secrets.secrets.spindle-env.path ];
 
         environment = {
           WEB_DIR = "/app/web";
@@ -48,9 +53,9 @@
 
   flake.modules.nixos.spindle-secrets = {
     security.nix-secrets.secrets = {
-      spindle-env.recipients = ["naraka"];
+      spindle-env.recipients = [ "naraka" ];
     };
   };
 
-  flake.modules.nixos.naraka-secrets.imports = [self.modules.nixos.spindle-secrets];
+  flake.modules.nixos.naraka-secrets.imports = [ self.modules.nixos.spindle-secrets ];
 }

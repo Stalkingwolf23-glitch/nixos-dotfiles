@@ -1,5 +1,5 @@
-{self, ...}: {
-  flake.modules.nixos.performance = {pkgs, ...}: {
+{ self, ... }: {
+  flake.modules.nixos.performance = { pkgs, ... }: {
     services.earlyoom.enable = true;
     services.earlyoom.freeSwapThreshold = 20;
     services.earlyoom.freeMemThreshold = 5;
@@ -25,5 +25,5 @@
       config.default_sched = "scx_lavd";
     };
   };
-  flake.modules.nixos.cocytus-system.imports = [self.modules.nixos.performance];
+  flake.modules.nixos.cocytus-system.imports = [ self.modules.nixos.performance ];
 }

@@ -21,5 +21,5 @@
 
     nixpkgs.config.allowUnfree = true;
   };
-  flake.modules.nixos.cocytus-system.imports = [self.modules.nixos.chaotic];
+  flake.modules.nixos.cocytus-system.imports = [ self.modules.nixos.chaotic ];
 }

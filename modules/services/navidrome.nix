@@ -1,6 +1,6 @@
-{self, ...}: {
-  flake.modules.nixos.navidrome =  {
-  	imports = [self.modules.nixos.spindle];
+{ self, ... }: {
+  flake.modules.nixos.navidrome = {
+    imports = [ self.modules.nixos.spindle ];
 
     services.navidrome = {
       enable = true;
@@ -14,7 +14,7 @@
       };
     };
 
-    services.tailscale.extraUpFlags = ["--advertise-tags=tag:navidrome"];
+    services.tailscale.extraUpFlags = [ "--advertise-tags=tag:navidrome" ];
     systemd.services.navidrome.serviceConfig = {
       Restart = "on-failure";
       RestartSec = "5s";
@@ -22,5 +22,5 @@
     services.tailscale.localServe.navidrome = 4533;
   };
 
-  flake.modules.nixos.services.imports = [self.modules.nixos.navidrome];
+  flake.modules.nixos.services.imports = [ self.modules.nixos.navidrome ];
 }

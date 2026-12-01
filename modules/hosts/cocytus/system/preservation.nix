@@ -9,7 +9,7 @@
     inputs,
     ...
   }: {
-    imports = [inputs.preservation.nixosModules.preservation];
+    imports = [ inputs.preservation.nixosModules.preservation ];
     preservation.enable = true;
 
     fileSystems."/nix".neededForBoot = true;
@@ -19,9 +19,9 @@
 
     boot.initrd.systemd.services.zfs-root-rollback = {
       description = "Rollback for impermanence";
-      wantedBy = ["initrd-root-fs.target"];
-      before = ["initrd-root-fs.target"];
-      after = ["zfs-import-rpool.service"];
+      wantedBy = [ "initrd-root-fs.target" ];
+      before = [ "initrd-root-fs.target" ];
+      after = [ "zfs-import-rpool.service" ];
       serviceConfig = {
         Type = "oneshot";
         ExecStart = [

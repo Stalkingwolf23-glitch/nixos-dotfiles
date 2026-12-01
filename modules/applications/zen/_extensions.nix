@@ -1,4 +1,5 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   pixiv-toolkit = pkgs.fetchurl {
     name = "pixiv-toolkit-5.5.3.xpi";
     url = "https://github.com/leoding86/webextension-pixiv-toolkit/releases/download/5.5.3/firefox.xpi";

@@ -9,7 +9,7 @@
     ...
   }: {
     nixpkgs.overlays = [ inputs.llm-agents.overlays.shared-nixpkgs ];
-    environment.systemPackages = [pkgs.llm-agents.hermes-desktop];
+    environment.systemPackages = [ pkgs.llm-agents.hermes-desktop ];
   };
 
   flake.modules.nixos.hermes-desktop-preservation = {
@@ -19,5 +19,5 @@
     ];
   };
 
-  flake.modules.nixos.preservation.imports = [self.modules.nixos.hermes-desktop-preservation];
+  flake.modules.nixos.preservation.imports = [ self.modules.nixos.hermes-desktop-preservation ];
 }

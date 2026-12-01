@@ -1,5 +1,5 @@
-{self, ...}: {
-  flake.modules.nixos.settings = {pkgs, ...}: {
+{ self, ... }: {
+  flake.modules.nixos.settings = { pkgs, ... }: {
     # Lix for better errors and uhh stuff
     nix = {
       package = pkgs.lixPackageSets.lix_2_96.lix;
@@ -18,5 +18,5 @@
     hardware.enableRedistributableFirmware = true;
   };
 
-  flake.modules.nixos.common.imports = [self.modules.nixos.settings];
+  flake.modules.nixos.common.imports = [ self.modules.nixos.settings ];
 }

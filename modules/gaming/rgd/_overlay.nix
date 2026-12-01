@@ -13,8 +13,8 @@ inputs: final: prev: {
 
         cargoLock.lockFile = "${inputs.rgd}/Cargo.lock";
 
-        buildInputs = [sqlite];
-        nativeBuildInputs = [pkg-config];
+        buildInputs = [ sqlite ];
+        nativeBuildInputs = [ pkg-config ];
       }
   ) {};
 }

@@ -1,4 +1,4 @@
-{lib, ...}: {
+{ lib, ... }: {
   options.hyprland.mainMod = lib.mkOption {
     type = lib.types.str;
     default = "SUPER";

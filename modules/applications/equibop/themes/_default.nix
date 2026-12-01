@@ -4,7 +4,7 @@
     ./_quickCSS.nix
   ];
   programs.equibop.equicord.settings = {
-    enabledThemes = ["codeBlocks.css"];
+    enabledThemes = [ "codeBlocks.css" ];
     "enableOnlineThemes" = true;
     "useQuickCSS" = true;
   };

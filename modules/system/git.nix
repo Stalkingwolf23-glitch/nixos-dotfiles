@@ -1,10 +1,10 @@
-{self, ...}: {
+{ self, ... }: {
   flake.modules.homeManager.git = {
     config,
     pkgs,
     ...
   }: {
-    home.packages = [pkgs.git];
+    home.packages = [ pkgs.git ];
     programs.git = {
       enable = true;
       settings = {
@@ -21,5 +21,5 @@
     };
   };
 
-  flake.modules.homeManager.common.imports = [self.modules.homeManager.git];
+  flake.modules.homeManager.common.imports = [ self.modules.homeManager.git ];
 }

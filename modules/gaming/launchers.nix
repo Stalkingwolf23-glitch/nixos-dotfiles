@@ -1,14 +1,14 @@
-{self, ...}: {
-  flake.modules.nixos.launchers = {pkgs, ...}: {
+{ self, ... }: {
+  flake.modules.nixos.launchers = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       r2modman
       faugus-launcher
     ];
   };
 
-  flake.modules.nixos.gaming.imports = [self.modules.nixos.launchers];
+  flake.modules.nixos.gaming.imports = [ self.modules.nixos.launchers ];
 
-  flake.modules.nixos.launcher-preservation = {user, ...}: {
+  flake.modules.nixos.launcher-preservation = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [
         ".config/r2modman"
@@ -20,5 +20,5 @@
     };
   };
 
-  flake.modules.nixos.preservation.imports = [self.modules.nixos.launcher-preservation];
+  flake.modules.nixos.preservation.imports = [ self.modules.nixos.launcher-preservation ];
 }

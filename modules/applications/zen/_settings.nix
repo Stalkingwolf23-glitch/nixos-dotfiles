@@ -1,4 +1,4 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   programs.zen-browser.profiles."default".extraConfig = "${builtins.readFile "${inputs.betterfox}/zen/user.js"} ";
 
   programs.zen-browser.profiles."default".settings = {

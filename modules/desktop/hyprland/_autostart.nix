@@ -1,4 +1,5 @@
-{config, ...}: let
+{ config, ... }:
+let
   hyprLua = config.hyprland.hyprLua;
 in {
   wayland.windowManager.hyprland.settings.on = [

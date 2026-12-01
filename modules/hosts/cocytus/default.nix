@@ -3,7 +3,8 @@
   inputs,
   user,
   ...
-}: let
+}:
+let
   cocytus = {
     config,
     pkgs,
@@ -34,8 +35,8 @@
 
     networking = {
       hostName = "cocytus";
-      firewall.allowedTCPPorts = [22000];
-      firewall.allowedUDPPorts = [22000 21027];
+      firewall.allowedTCPPorts = [ 22000 ];
+      firewall.allowedUDPPorts = [ 22000 21027 ];
       interfaces.eno1.wakeOnLan.enable = true;
     };
 
@@ -48,14 +49,14 @@
         "hermes"
       ];
     };
-    nix.settings.trusted-users = ["@wheel"];
+    nix.settings.trusted-users = [ "@wheel" ];
 
-    environment.systemPackages = [pkgs.home-manager];
+    environment.systemPackages = [ pkgs.home-manager ];
   };
 in {
   flake.modules.nixos.cocytus = cocytus;
   flake.nixosConfigurations.cocytus = inputs.nixpkgs.lib.nixosSystem {
-    specialArgs = {inherit inputs user;};
+    specialArgs = { inherit inputs user; };
     modules = [
       cocytus
       {

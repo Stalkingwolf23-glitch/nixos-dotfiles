@@ -22,10 +22,10 @@
       };
       wayland.windowManager.hyprland.settings.env = lib.mkIf (config.compositor == "hyprland") [
         {
-          _args = ["XCURSOR_THEME" "plana-cursor"];
+          _args = [ "XCURSOR_THEME" "plana-cursor" ];
         }
         {
-          _args = ["XCURSOR_SIZE" "32"];
+          _args = [ "XCURSOR_SIZE" "32" ];
         }
       ];
     };

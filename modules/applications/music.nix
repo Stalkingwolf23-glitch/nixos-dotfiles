@@ -10,8 +10,8 @@
     inputs,
     ...
   }: {
-    imports = [inputs.sonora.homeManagerModules.default];
-    home.packages = with pkgs; [nicotine-plus] ++ [inputs.nix-assets.packages.${pkgs.system}.picard];
+    imports = [ inputs.sonora.homeManagerModules.default ];
+    home.packages = with pkgs; [ nicotine-plus ] ++ [ inputs.nix-assets.packages.${pkgs.system}.picard ];
 
     services.rescrobbled = {
       enable = true;
@@ -21,7 +21,7 @@
         "listenbrainz-token-file" = "/run/nix-secrets/secrets/listenbrainz";
 
         "use-track-start-timestamp" = true;
-        "player-ignorelist" = ["zen.*"];
+        "player-ignorelist" = [ "zen.*" ];
       };
     };
 
@@ -60,13 +60,11 @@
           player_bar_transparent = true;
           player_bar_time_left = false;
         };
-        gapless = true;
-        local_folders = ["/home/${user}/Music"];
       };
     };
   };
 
-  flake.modules.homeManager.applications.imports = [self.modules.homeManager.scrobbler];
+  flake.modules.homeManager.applications.imports = [ self.modules.homeManager.scrobbler ];
 
   flake.modules.nixos.music-preservation = {
     preservation.preserveAt."/persist".users.${user} = {
@@ -88,24 +86,24 @@
     };
   };
 
-  flake.modules.nixos.preservation.imports = [self.modules.nixos.music-preservation];
+  flake.modules.nixos.preservation.imports = [ self.modules.nixos.music-preservation ];
 
   flake.modules.nixos.music-secrets = {
     security.nix-secrets.secrets = {
       lastfm_key = {
-        recipients = ["cocytus"];
+        recipients = [ "cocytus" ];
         owner = "${user}";
       };
       lastfm_secret = {
-        recipients = ["cocytus"];
+        recipients = [ "cocytus" ];
         owner = "${user}";
       };
       listenbrainz = {
-        recipients = ["cocytus"];
+        recipients = [ "cocytus" ];
         owner = "${user}";
       };
     };
   };
 
-  flake.modules.nixos.cocytus-secrets.imports = [self.modules.nixos.music-secrets];
+  flake.modules.nixos.cocytus-secrets.imports = [ self.modules.nixos.music-secrets ];
 }

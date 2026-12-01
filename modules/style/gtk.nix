@@ -1,5 +1,5 @@
-{self, ...}: {
-  flake.modules.homeManager.gtk = {pkgs, ...}: {
+{ self, ... }: {
+  flake.modules.homeManager.gtk = { pkgs, ... }: {
     gtk = {
       enable = true;
       colorScheme = "dark";

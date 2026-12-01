@@ -17,7 +17,7 @@
               type = "filesystem";
               format = "vfat";
               mountpoint = "/boot";
-              mountOptions = ["umask=0077"];
+              mountOptions = [ "umask=0077" ];
             };
           };
           cryptroot = {
@@ -63,14 +63,15 @@
           };
         }
         // (
-          if persistence
-          then {
-            "safe/persist" = {
-              type = "zfs_fs";
-              mountpoint = "/persist";
-            };
-          }
-          else {}
+          if persistence then
+            {
+              "safe/persist" = {
+                type = "zfs_fs";
+                mountpoint = "/persist";
+              };
+            }
+          else
+            {}
         );
     };
   };

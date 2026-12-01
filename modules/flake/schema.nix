@@ -13,13 +13,13 @@
       class:
         lib.mapAttrs (
           name: module:
-            if class == "generic"
-            then module
+            if class == "generic" then
+              module
             else
-              {...}: {
+              { ... }: {
                 _class = class;
                 _file = "${self.outPath}#modules.${class}.${name}";
-                imports = [module];
+                imports = [ module ];
               }
         )
     );

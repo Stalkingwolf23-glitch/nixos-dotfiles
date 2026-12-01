@@ -2,7 +2,8 @@
   inputs,
   config,
   ...
-}: let
+}:
+let
   workspaceCount = config.hyprland.workspaceCount;
 in {
   wayland.windowManager.hyprland.extraLuaFiles = {

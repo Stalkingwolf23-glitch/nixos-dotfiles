@@ -1,4 +1,4 @@
-{lib}:
+{ lib }:
 # Thanks llakala
 # https://github.com/llakala/synaptic-standard/blob/main/demo/recursivelyImport.nix
 let
@@ -6,9 +6,10 @@ let
   inherit (builtins) concatMap isPath filter readFileType;
 
   expandIfFolder = elem:
-    if !isPath elem || readFileType elem != "directory"
-    then [elem]
-    else lib.filesystem.listFilesRecursive elem;
+    if !isPath elem || readFileType elem != "directory" then
+      [ elem ]
+    else
+      lib.filesystem.listFilesRecursive elem;
 in
   list:
     filter

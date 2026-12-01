@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.zed = {pkgs, ...}: {
+  flake.modules.homeManager.zed = { pkgs, ... }: {
     programs.zed-editor = {
       enable = true;
       defaultEditor = true;
@@ -18,10 +18,10 @@
       ];
       userSettings = {
         languages.Nix = {
-          language_servers = ["nixd"];
+          language_servers = [ "nixd" ];
           formatter.external = {
             command = "${pkgs.alejandra}/bin/alejandra";
-            arguments = ["--quiet" "--"];
+            arguments = [ "--quiet" "--" ];
           };
         };
         lsp.nixd = {

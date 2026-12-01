@@ -1,10 +1,10 @@
-{self, ...}: {
-  flake.modules.nixos.portal = {pkgs, ...}: {
+{ self, ... }: {
+  flake.modules.nixos.portal = { pkgs, ... }: {
     xdg.portal = {
       enable = true;
       xdgOpenUsePortal = true;
-      extraPortals = [pkgs.xdg-desktop-portal-gtk pkgs.xdg-desktop-portal-termfilechooser];
-      config.common."org.freedesktop.impl.portal.FileChooser" = ["termfilechooser"];
+      extraPortals = [ pkgs.xdg-desktop-portal-gtk pkgs.xdg-desktop-portal-termfilechooser ];
+      config.common."org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
     };
     environment.etc."xdg/xdg-desktop-portal-termfilechooser/config".text = ''
       [filechooser]
@@ -18,5 +18,5 @@
     '';
   };
 
-  flake.modules.nixos.compositor.imports = [self.modules.nixos.portal];
+  flake.modules.nixos.compositor.imports = [ self.modules.nixos.portal ];
 }

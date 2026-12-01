@@ -1,12 +1,12 @@
-{self, ...}: {
+{ self, ... }: {
   pins.nix-cachyos-kernel = {
     url = "https://github.com/xddxdd/nix-cachyos-kernel";
     ref = "release";
   };
 
   flake.modules.nixos.cachy-cache = {
-    nix.settings.substituters = ["https://cache.lantian.pub/lantian"];
-    nix.settings.trusted-public-keys = ["lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="];
+    nix.settings.substituters = [ "https://cache.lantian.pub/lantian" ];
+    nix.settings.trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
   };
 
   flake.modules.nixos.kernel = {
@@ -15,8 +15,8 @@
     config,
     ...
   }: {
-    nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.pinned];
-    imports = [self.modules.nixos.cachy-cache];
+    nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
+    imports = [ self.modules.nixos.cachy-cache ];
 
     boot = {
       kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v3;
@@ -25,7 +25,7 @@
         package = config.boot.kernelPackages.zfs_cachyos;
         forceImportRoot = false;
       };
-      kernelModules = ["btrfs"];
+      kernelModules = [ "btrfs" ];
       supportedFilesystems.zfs = true;
       supportedFilesystems.btrfs = true;
       initrd = {
@@ -52,5 +52,5 @@
     };
   };
 
-  flake.modules.nixos.cocytus-system.imports = [self.modules.nixos.kernel];
+  flake.modules.nixos.cocytus-system.imports = [ self.modules.nixos.kernel ];
 }

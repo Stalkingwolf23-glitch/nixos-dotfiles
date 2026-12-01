@@ -10,7 +10,11 @@
     };
   };
 
-  flake.modules.nixos.nvim = { inputs, pkgs, ... }: {
+  flake.modules.nixos.nvim = {
+    inputs,
+    pkgs,
+    ...
+  }: {
     imports = [ inputs.nvf.nixosModules.default ];
 
     programs.nvf = {

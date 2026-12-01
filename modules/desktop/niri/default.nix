@@ -1,4 +1,4 @@
-{self, ...}: {
+{ self, ... }: {
   flake.modules.nixos.niri = {
     config,
     inputs,
@@ -17,16 +17,16 @@
           inputs.niri-screenshare.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
         config = {
-          common.default = ["gtk"];
-          common."org.freedesktop.impl.portal.ScreenCast" = ["niri"];
+          common.default = [ "gtk" ];
+          common."org.freedesktop.impl.portal.ScreenCast" = [ "niri" ];
         };
       };
 
-      environment.systemPackages = [pkgs.xwayland-satellite];
+      environment.systemPackages = [ pkgs.xwayland-satellite ];
     };
   };
 
-  flake.modules.nixos.compositor.imports = [self.modules.nixos.niri];
+  flake.modules.nixos.compositor.imports = [ self.modules.nixos.niri ];
 
   flake.modules.homeManager.niri = {
     lib,

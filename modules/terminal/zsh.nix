@@ -1,4 +1,4 @@
-{self, ...}: {
+{ self, ... }: {
   flake.modules.homeManager.zsh = {
     pkgs,
     lib,
@@ -81,9 +81,9 @@
     };
 
     programs.fzf = {
-	    enable = true;
-	    enableZshIntegration = true;
-			historyWidget.zsh.command = "";
+      enable = true;
+      enableZshIntegration = true;
+      historyWidget.zsh.command = "";
     };
     programs.zoxide.enable = true;
     programs.zoxide.enableZshIntegration = true;
@@ -93,7 +93,7 @@
     self.modules.homeManager.zsh
   ];
 
-  flake.modules.nixos.zsh = {pkgs, ...}: {
+  flake.modules.nixos.zsh = { pkgs, ... }: {
     programs.zsh.enable = true;
     users.defaultUserShell = pkgs.zsh;
   };
@@ -102,12 +102,12 @@
     self.modules.nixos.zsh
   ];
 
-  flake.modules.nixos.zsh-preservation = {user, ...}: {
+  flake.modules.nixos.zsh-preservation = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
-      directories = [".local/share/zoxide"];
-      files = [".zsh_history"];
+      directories = [ ".local/share/zoxide" ];
+      files = [ ".zsh_history" ];
     };
   };
 
-  flake.modules.nixos.preservation.imports = [self.modules.nixos.zsh-preservation];
+  flake.modules.nixos.preservation.imports = [ self.modules.nixos.zsh-preservation ];
 }

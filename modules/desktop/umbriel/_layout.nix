@@ -1,6 +1,6 @@
 {
   programs.umbriel.settings = {
-    include.optional.files = ["noctalia.toml"];
+    include.optional.files = [ "noctalia.toml" ];
     colors = {
       background = "#1e1e2e";
       text_primary = "#cdd6f4";
@@ -37,7 +37,7 @@
     layout = {
       mode = "scrolling";
       gap = 5;
-      extent_presets = [0.333 0.5 0.667];
+      extent_presets = [ 0.333 0.5 0.667 ];
 
       scrolling = {
         default_extent_fraction = 0.5;

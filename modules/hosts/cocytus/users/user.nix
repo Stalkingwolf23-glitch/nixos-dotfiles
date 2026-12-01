@@ -32,5 +32,5 @@
     };
   };
 
-  flake.modules.nixos.preservation.imports = [self.modules.nixos.home-preservation];
+  flake.modules.nixos.preservation.imports = [ self.modules.nixos.home-preservation ];
 }

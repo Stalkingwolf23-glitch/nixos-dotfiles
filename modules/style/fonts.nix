@@ -1,18 +1,18 @@
-{self, ...}: {
+{ self, ... }: {
   flake.modules.homeManager.fonts = {
     config,
     lib,
     pkgs,
     ...
   }: {
-    home.packages = [pkgs.maple-mono.NF-CN-unhinted];
+    home.packages = [ pkgs.maple-mono.NF-CN-unhinted ];
     fonts = {
       fontconfig = {
         enable = true;
         defaultFonts = {
-          serif = ["Maple Mono NF CN"];
-          sansSerif = ["Maple Mono NF CN"];
-          monospace = ["Maple Mono NF CN"];
+          serif = [ "Maple Mono NF CN" ];
+          sansSerif = [ "Maple Mono NF CN" ];
+          monospace = [ "Maple Mono NF CN" ];
         };
       };
     };
@@ -22,5 +22,5 @@
     };
   };
 
-  flake.modules.homeManager.style.imports = [self.modules.homeManager.fonts];
+  flake.modules.homeManager.style.imports = [ self.modules.homeManager.fonts ];
 }

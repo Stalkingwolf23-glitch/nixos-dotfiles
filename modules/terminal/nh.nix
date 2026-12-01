@@ -1,4 +1,4 @@
-{self, ...}: {
+{ self, ... }: {
   flake.modules.homeManager.nh = {
     config,
     pkgs,

@@ -1,4 +1,5 @@
-{config, ...}: let
+{ config, ... }:
+let
   mainMod = config.hyprland.mainMod;
   workspaceCount = config.hyprland.workspaceCount;
 in {

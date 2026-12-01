@@ -1,5 +1,5 @@
-{self, ...}: {
-  flake.modules.nixos.steam = {pkgs, ...}: {
+{ self, ... }: {
+  flake.modules.nixos.steam = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       wineWow64Packages.base
       winetricks
@@ -28,7 +28,7 @@
         gamescope-wsi
       ];
       extraCompatPackages = with pkgs; [
-				proton-cachyos-bin_x86_64_v3
+        proton-cachyos-bin_x86_64_v3
       ];
     };
 
@@ -38,9 +38,9 @@
     };
   };
 
-  flake.modules.nixos.gaming.imports = [self.modules.nixos.steam];
+  flake.modules.nixos.gaming.imports = [ self.modules.nixos.steam ];
 
-  flake.modules.nixos.steam-preservation = {user, ...}: {
+  flake.modules.nixos.steam-preservation = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [
         ".local/share/Steam"
@@ -49,5 +49,5 @@
     };
   };
 
-  flake.modules.nixos.preservation.imports = [self.modules.nixos.steam-preservation];
+  flake.modules.nixos.preservation.imports = [ self.modules.nixos.steam-preservation ];
 }

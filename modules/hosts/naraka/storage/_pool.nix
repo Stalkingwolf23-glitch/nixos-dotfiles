@@ -66,7 +66,7 @@
         vdev = [
           {
             mode = "raidz2";
-            members = ["hdd1" "hdd2" "hdd3" "hdd4"];
+            members = [ "hdd1" "hdd2" "hdd3" "hdd4" ];
           }
         ];
       };

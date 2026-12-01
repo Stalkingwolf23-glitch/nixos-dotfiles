@@ -1,5 +1,5 @@
-{self, ...}: {
-  flake.modules.nixos.pipewire = {pkgs, ...}: {
+{ self, ... }: {
+  flake.modules.nixos.pipewire = { pkgs, ... }: {
     security.rtkit.enable = true;
 
     services.pipewire = {
@@ -58,7 +58,7 @@
     };
 
     systemd.user.services.pipewire.serviceConfig.Environment = "LADSPA_PATH=${pkgs.deepfilternet}/lib/ladspa";
-    environment.systemPackages = with pkgs; [deepfilternet];
+    environment.systemPackages = with pkgs; [ deepfilternet ];
   };
 
   flake.modules.nixos.desktop.imports = [

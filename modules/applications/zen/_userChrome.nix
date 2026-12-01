@@ -1,4 +1,4 @@
-{user, ...}: {
+{ user, ... }: {
   programs.zen-browser.profiles."default" = {
     userChrome = ''
       @import "/home/${user}/.cache/noctalia/zen-browser/zen-userChrome.css";

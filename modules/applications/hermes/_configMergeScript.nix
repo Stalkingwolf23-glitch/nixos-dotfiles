@@ -3,9 +3,9 @@
 #
 # Used by the NixOS module activation script and by checks.nix tests.
 # Nix keys override; user-added keys (skills, streaming, etc.) are preserved.
-{pkgs}:
+{ pkgs }:
 pkgs.writeScript "hermes-config-merge" ''
-  #!${pkgs.python3.withPackages (ps: [ps.ruamel-yaml])}/bin/python3
+  #!${pkgs.python3.withPackages (ps: [ ps.ruamel-yaml ])}/bin/python3
   import json, sys
   from pathlib import Path
   from ruamel.yaml import YAML

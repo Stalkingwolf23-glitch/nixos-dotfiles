@@ -5,15 +5,15 @@
     mods = [
       "cfafe94c-5a29-4dae-8489-6be514185474" # Better Sidebar
       "e9dae25b-2ddd-4245-8581-a6dcf6d35b82" # Zen Custom URL Bar
-      "dialog-fix"                            # Dialog Fix
-      "context-menu-icons"                    # Context Menu Icons
+      "dialog-fix" # Dialog Fix
+      "context-menu-icons" # Context Menu Icons
       "ad97bb70-0066-4e42-9b5f-173a5e42c6fc" # SuperPins
-      "4578o3ht1-udfpkbxz7-hllpxjbl5"          # zen-ghost-tabs
-      "e4q4p9w9z-ilu1yco2x-mtgwbz8ry"          # Zen-back-forward
+      "4578o3ht1-udfpkbxz7-hllpxjbl5" # zen-ghost-tabs
+      "e4q4p9w9z-ilu1yco2x-mtgwbz8ry" # Zen-back-forward
       "58649066-2b6f-4a5b-af6d-c3d21d16fc00" # Private Mode Highlighting
-      "Nebula"                                # Nebula
-      "floating-statusbar"                    # Floating Statusbar
-      "9ncndahtq-c42bbp9go-a2374oofy"          # remove-tab-x
+      "Nebula" # Nebula
+      "floating-statusbar" # Floating Statusbar
+      "9ncndahtq-c42bbp9go-a2374oofy" # remove-tab-x
       "6f11c932-b992-433e-8c80-56a613cc511e" # Left close button
     ];
   };

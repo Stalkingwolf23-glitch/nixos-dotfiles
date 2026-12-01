@@ -8,7 +8,7 @@
     flake = false;
   };
 
-  flake.modules.homeManager.gameLauncher = {pkgs, ...}: {
+  flake.modules.homeManager.gameLauncher = { pkgs, ... }: {
     imports = [
       ./_script.nix
       ./_theme.nix
@@ -29,5 +29,5 @@
     ];
   };
 
-  flake.modules.homeManager.gaming.imports = [self.modules.homeManager.gameLauncher];
+  flake.modules.homeManager.gaming.imports = [ self.modules.homeManager.gameLauncher ];
 }

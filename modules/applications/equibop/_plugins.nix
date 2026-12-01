@@ -902,7 +902,7 @@
       "enabled" = true;
     };
     "BetterPollDetails" = {
-    	"enabled" = true;
+      "enabled" = true;
     };
   };
 }

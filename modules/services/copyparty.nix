@@ -15,9 +15,9 @@
     users.groups.copyparty = {};
     systemd.services = {
       copyparty = {
-        wantedBy = ["multi-user.target"];
-        wants = ["network-online.target"];
-        after = ["network-online.target"];
+        wantedBy = [ "multi-user.target" ];
+        wants = [ "network-online.target" ];
+        after = [ "network-online.target" ];
         serviceConfig = {
           User = "copyparty";
           Group = "copyparty";
@@ -58,13 +58,13 @@
         };
       };
     };
-    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [445];
+    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 445 ];
     services.tailscale.localServe.copyparty = 3923;
   };
 
-  flake.modules.nixos.services.imports = [self.modules.nixos.copyparty];
+  flake.modules.nixos.services.imports = [ self.modules.nixos.copyparty ];
 
-  flake.modules.nixos.copyparty-mount = {config, ...}: {
+  flake.modules.nixos.copyparty-mount = { config, ... }: {
     fileSystems."/mnt/naraka/raurava" = {
       device = "//naraka/raurava";
       fsType = "cifs";
@@ -85,12 +85,12 @@
   flake.modules.nixos.nasmnt-secrets = {
     security.nix-secrets.secrets = {
       naraka-smb = {
-        recipients = ["cocytus"];
+        recipients = [ "cocytus" ];
         owner = "root";
         mode = "0400";
       };
     };
   };
 
-  flake.modules.nixos.cocytus-secrets.imports = [self.modules.nixos.nasmnt-secrets];
+  flake.modules.nixos.cocytus-secrets.imports = [ self.modules.nixos.nasmnt-secrets ];
 }
