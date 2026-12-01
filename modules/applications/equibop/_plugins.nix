@@ -573,11 +573,6 @@
       "resumeQuestIDs" = {};
       "unclaimedSubsort" = "Expiring ASC";
     };
-    "QuickReply" = {
-      "enabled" = true;
-      "ignoreBlockedAndIgnored" = true;
-      "shouldMention" = 2;
-    };
     "ReactErrorDecoder" = {
       "enabled" = true;
     };
@@ -879,9 +874,6 @@
     "MoreQuickReactions" = {
       "enabled" = true;
     };
-    "BetterBackReading" = {
-      "enabled" = true;
-    };
     "ExpressionManager" = {
       "enabled" = true;
     };
@@ -903,6 +895,14 @@
     };
     "BetterPollDetails" = {
       "enabled" = true;
+    };
+    "BetterTimeMention" = {
+      "enabled" = true;
+    };
+    "NoBlockedMessages" = {
+      "enabled" = true;
+      "disableNotifications" = true;
+      "alsoHideIgnoredUsers" = false;
     };
   };
 }
