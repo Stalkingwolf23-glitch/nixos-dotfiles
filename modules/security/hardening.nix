@@ -11,8 +11,6 @@
     security.audit = {
       enable = "lock";
       rules = [
-        "-a always,exit -F arch=b64 -S open,openat -F exit=-EACCES -F auid>=1000 -F auid!=4294967295 -k access_denied"
-        "-a always,exit -F arch=b64 -S open,openat -F exit=-EPERM -F auid>=1000 -F auid!=4294967295 -k access_denied"
         "-w /etc/sudoers -p wa -k sudoers_changes"
         "-w /etc/ssh/sshd_config -p wa -k sshd_config"
         "-w /etc/passwd -p wa -k identity"
@@ -20,6 +18,14 @@
       ];
       backlogLimit = 8192;
     };
+
+    services.journald.settings.Journal = {
+      SystemMaxUse = "200M";
+      SystemMaxFiles = 5;
+      RateLimitBurst = 500;
+      RateLimitIntervalSec = "30s";
+    };
+
 
     security.sudo-rs = {
       enable = true;

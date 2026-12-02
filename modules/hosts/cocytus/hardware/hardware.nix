@@ -4,12 +4,6 @@
     pkgs,
     ...
   }: {
-    services.journald.settings.Journal = {
-      SystemMaxUse = "50M";
-      SystemMaxFiles = 5;
-      RateLimitBurst = 500;
-      RateLimitIntervalSec = "30s";
-    };
 
     hardware.bluetooth.enable = true;
     powerManagement.cpuFreqGovernor = "performance";
