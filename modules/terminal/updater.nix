@@ -21,6 +21,7 @@
             target_args=(--target-host="$user@$host")
           fi
 
+          git -C "/home/${user}/local/nixos" add --intent-to-add -- .
           nh os "$mode" --build-host="$user@$builder" --hostname="$host" "''${target_args[@]}"
         '';
       })
