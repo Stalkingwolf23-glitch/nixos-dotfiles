@@ -106,6 +106,14 @@
             canmount = "noauto";
           };
         };
+        novels = {
+          type = "zfs_fs";
+          mountpoint = "/raurava/novels";
+          options = {
+            mountpoint = "legacy";
+            canmount = "noauto";
+          };
+        };
       };
     };
   };
