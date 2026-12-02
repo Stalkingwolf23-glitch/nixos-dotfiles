@@ -62,6 +62,10 @@
         match.app_id = [ "org.musicbrainz.Picard" "hermes" ];
         opacity = 0.9;
       }
+      {
+        match.app_id = "^qimgv$";
+        default_floating = true;
+      }
     ];
 
     layer_rule = [
