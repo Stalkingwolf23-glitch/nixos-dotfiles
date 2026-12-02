@@ -1,9 +1,5 @@
 { self, ... }: {
   flake.modules.homeManager.dolphin = { pkgs, ... }: {
-    nixpkgs.config = {
-      allowUnfree = true;
-      allowUnfreePredicate = _: true;
-    };
 
     home.packages = with pkgs; [
       kdePackages.dolphin
@@ -473,7 +469,7 @@
     '';
   };
 
-  flake.modules.homeManager.applications.imports = [ self.modules.homeManager.dolphin ];
+  # flake.modules.homeManager.applications.imports = [ self.modules.homeManager.dolphin ];
 
   flake.modules.nixos.dolphin-preservation = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
