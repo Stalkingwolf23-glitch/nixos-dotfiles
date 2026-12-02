@@ -1,9 +1,4 @@
-{
-  self,
-  inputs,
-  user,
-  ...
-}:
+{ self, inputs, user, ... }:
 let
   cocytus = {
     config,

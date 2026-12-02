@@ -1,8 +1,4 @@
-{
-  self,
-  user,
-  ...
-}: {
+{ self, user, ... }: {
   flake.modules.homeManager.cocytus-user = {
     imports = with self.modules.homeManager; [
       desktop
