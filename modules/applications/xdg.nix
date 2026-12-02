@@ -4,7 +4,6 @@
       enable = true;
       desktop = null;
       videos = null;
-      music = "/mnt/wd_linux/Stuff/Music";
     };
 
     xdg.mimeApps = {
