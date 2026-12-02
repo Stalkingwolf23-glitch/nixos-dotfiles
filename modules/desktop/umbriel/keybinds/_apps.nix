@@ -2,7 +2,7 @@
   programs.umbriel.settings.keybinds = {
     # Primary Programs
     "Mod+T" = "spawn kitty"; # Terminal
-    "Mod+E" = "spawn dolphin";
+    "Mod+E" = "spawn luciole";
     "Mod+Z" = "spawn zeditor";
     "Mod+G" = "spawn rofi -modi games:game-launcher.sh -show games -show-icons -theme games";
 
