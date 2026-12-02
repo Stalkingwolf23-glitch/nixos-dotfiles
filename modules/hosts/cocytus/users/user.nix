@@ -16,6 +16,11 @@
 
     programs.home-manager.enable = true;
     home.shellAliases.penis = "z ~/local/nixos && pnix";
+
+    nixpkgs.config = {
+      allowUnfree = true;
+      allowUnfreePredicate = _: true;
+    };
   };
 
   flake.modules.nixos.home-preservation = {
