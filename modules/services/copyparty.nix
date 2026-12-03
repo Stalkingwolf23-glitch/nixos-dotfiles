@@ -72,6 +72,7 @@
         "_netdev"
         "noauto"
         "x-systemd.automount"
+        "x-systemd.requires=tailscaled.service"
         "vers=3.1.1"
         "credentials=${config.security.nix-secrets.secrets.naraka-smb.path}"
         "uid=${user}"
