@@ -6,6 +6,7 @@
       compositor
       gaming
       syncthing
+      git
     ];
 
     home.stateVersion = "26.05";

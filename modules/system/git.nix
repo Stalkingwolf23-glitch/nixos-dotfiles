@@ -16,6 +16,4 @@
       };
     };
   };
-
-  flake.modules.homeManager.common.imports = [ self.modules.homeManager.git ];
 }
