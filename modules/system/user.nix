@@ -1,9 +1,4 @@
-{
-  self,
-  inputs,
-  user,
-  ...
-}: {
+{ self, inputs, user, ... }: {
   flake.modules.nixos.user = {
     imports = [ inputs.home-manager.nixosModules.default ];
 

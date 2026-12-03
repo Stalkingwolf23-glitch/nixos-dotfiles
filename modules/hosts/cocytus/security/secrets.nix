@@ -4,12 +4,7 @@
     follows.nixpkgs = "nixpkgs";
   };
 
-  flake.modules.nixos.cocytus-secrets = {
-    inputs,
-    config,
-    user,
-    ...
-  }: {
+  flake.modules.nixos.cocytus-secrets = { inputs, config, user, ... }: {
     imports = [ inputs.nix-secrets.nixosModules.default ];
 
     security.nix-secrets = {

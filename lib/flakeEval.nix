@@ -1,9 +1,4 @@
-{ lib }: {
-  inputs,
-  self,
-  modules,
-  user,
-}:
+{ lib }: { inputs, self, modules, user, }:
 (lib.evalModules {
   specialArgs = {
     inherit inputs self user;

@@ -1,8 +1,4 @@
-{
-  self,
-  inputs,
-  ...
-}: {
+{ self, inputs, ... }: {
   flake.modules.homeManager.cursor = {
     config,
     lib,
