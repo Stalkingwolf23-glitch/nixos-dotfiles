@@ -19,7 +19,7 @@
 
       services = [
         {
-          Applications = [
+          Services = [
             {
               Navidrome = {
                 icon = "sh-navidrome.svg";
@@ -88,7 +88,7 @@
         {
           Builder = [
             {
-              "Nightly builds" = {
+              "Nightly Build" = {
                 icon = "mdi-cog-#D4D4D4";
                 widget = {
                   type = "customapi";
@@ -112,22 +112,31 @@
       ];
 
       settings = {
+        theme = "dark";
+        color = "slate";
+        blockStyle = "refined";
+        useEqualHeights = true;
+        headerStyle = "clean";
+        font = "plexData";
         background = {
           image = "/images/wallpaper.png";
           blur = "xs";
           opacity = 20;
         };
         layout = {
-          Applications = {
+          Services = {
             style = "row";
             columns = 2;
-            useEqualHeights = true;
           };
           Builds = {
             style = "row";
             columns = 1;
+            disableCollapse = true;
           };
         };
+        hideVersion = true;
+        disableUpdateCheck = true;
+        disableIndexing = true;
       };
     };
     systemd.services.tailscale-serve.serviceConfig.ExecStartPost = [
