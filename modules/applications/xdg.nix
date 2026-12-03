@@ -4,6 +4,7 @@
       enable = true;
       desktop = null;
       videos = null;
+      music = null;
     };
 
     xdg.mimeApps = {
