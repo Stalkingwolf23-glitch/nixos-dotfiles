@@ -26,7 +26,7 @@
         Type = "oneshot";
         ExecStart = [
           "${config.boot.zfs.package}/sbin/zfs rollback rpool/local/root@blank"
-          "${config.boot.zfs.package}/sbin/zfs rollback rpool/local/home@blank"
+          "${config.boot.zfs.package}/sbin/zfs rollback -r rpool/local/home@blank"
         ];
       };
     };

@@ -25,6 +25,16 @@
         target = "backup/cocytus/home";
         recursive = false;
         sendOptions = "c";
+        localTargetAllow = [
+          "change-key"
+          "compression"
+          "create"
+          "destroy"
+          "mount"
+          "mountpoint"
+          "receive"
+          "rollback"
+        ];
       };
     };
     systemd.timers."syncoid-home".timerConfig.Persistent = true;

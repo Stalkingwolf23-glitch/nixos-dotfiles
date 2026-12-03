@@ -25,11 +25,14 @@
         ssh_id_ed25519 = {
           recipients = [ "cocytus" ];
           owner = "${user}";
-          path = "/home/${user}/.ssh/id_ed25519";
           mode = "0600";
         };
       };
     };
+    programs.ssh.extraConfig = ''
+      Host github.com
+        IdentityFile ${config.security.nix-secrets.secrets.ssh_id_ed25519.path}
+    '';
     nix.extraOptions = "!include ${config.security.nix-secrets.secrets.github_token.path}";
   };
 }
