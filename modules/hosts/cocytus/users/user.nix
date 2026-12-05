@@ -22,6 +22,8 @@
 
   flake.modules.nixos.home-preservation = {
     preservation.preserveAt."/persist".users.${user} = {
+      commonMountOptions = [ "x-gvfs-trash" ];
+
       directories = [
         "Downloads"
         "Documents"
@@ -29,6 +31,7 @@
         "Videos"
         "local"
         ".ssh"
+        ".cache/thumbnails"
       ];
     };
   };
