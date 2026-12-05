@@ -14,6 +14,7 @@
           background_opacity = 0.9;
           color_scheme = "auto";
           corner_radius_scale = 0.75;
+          typing_mode = "typeahead";
           directories_first = true;
           expandable_folders = true;
           grid_icon_size = 160;
