@@ -3,11 +3,6 @@
     llm-agents = {
       url = "https://github.com/numtide/llm-agents.nix";
     };
-    mattpocock-skills = {
-      url = "https://github.com/mattpocock/skills";
-      rev = "49dd158";
-      flake = false;
-    };
     ponytail = {
       url = "https://github.com/DietrichGebert/ponytail";
       flake = false;
@@ -126,10 +121,6 @@
           ${pkgs.writeText "hermes-SOUL.md" soulText} \
           "$HOME/hermes/.hermes/SOUL.md"
       '';
-      home.file = {
-        "hermes/.hermes/skins/${theme.name}.yaml".text = builtins.toJSON theme;
-        "hermes/.hermes/skills/mattpocock/engineering".source = "${inputs."mattpocock-skills"}/skills/engineering";
-        "hermes/.hermes/skills/mattpocock/productivity".source = "${inputs."mattpocock-skills"}/skills/productivity";
-      };
+      home.file = { "hermes/.hermes/skins/${theme.name}.yaml".text = builtins.toJSON theme; };
     };
 }

@@ -1,8 +1,8 @@
 { self, ... }: {
-  pins.hyprsplit = {
-    url = "https://github.com/shezdy/hyprsplit";
-    follows.nixpkgs = "nixpkgs";
-  };
+  # pins.hyprsplit = {
+  #   url = "https://github.com/shezdy/hyprsplit";
+  #   follows.nixpkgs = "nixpkgs";
+  # };
 
   # Follows nixpkgs hyrpland instead of flake for stability
   flake.modules.nixos.hyprland = {
