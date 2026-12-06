@@ -836,6 +836,11 @@
     };
     "MessageLoggerEnhanced" = {
       "enabled" = true;
+      "ignoreSelf" = true;
+      "ignoreMutedCategories" = true;
+      "ignoreBots" = true;
+      "ignoreWebhooks" = true;
+      "ignoreMutedGuilds" = true;
     };
     "NoUnblockToJump" = {
       "enabled" = true;
