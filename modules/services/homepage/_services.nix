@@ -86,6 +86,15 @@
                     field = "failedTargets";
                     label = "Failed";
                   }
+                  {
+                    field = "pins";
+                    label = "Pins Updated";
+                    format = "size";
+                    remap = [{
+                      value = null;
+                      to = [];
+                    }];
+                  }
                 ];
               };
             };

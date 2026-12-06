@@ -54,7 +54,7 @@
               updated_pins=$(jq -r --argjson before "$pins_before" '
                   .pins as $after
                   | [($before + $after | keys[]) | select($before[.] != $after[.])]
-                  | join(", ")' "$source_dir/.pnix/pins.lock.json") || updated_pins=unknown
+                  | join(", ")' "$source_dir/.pnix/pins.lock.json") || updated_pins=null
               updated_pins=''${updated_pins:-none}
               fi
 
@@ -94,7 +94,7 @@
           }
 
           publish_report() {
-              local rc=$1 status=Succeeded failures=none tmp
+              local rc=$1 status=Succeeded failures=none tmp updated_pins=null
 
               if ((rc != 0)); then
                   status=Failed
@@ -114,16 +114,25 @@
                   failures='build not reached'
               fi
 
+              if [[ -n $pins_before ]]; then
+                  updated_pins=$(jq -c --argjson before "$pins_before" '
+                      .pins as $after
+                      | [($before + $after | keys[]) | select($before[.] != $after[.])]
+                  ' "$source_dir/.pnix/pins.lock.json") || updated_pins=null
+              fi
+
               tmp=$(mktemp /var/lib/build-report/.report.XXXXXX) || return 1
               if ! jq -n \
                   --arg status "$status" \
                   --arg stage "$stage" \
+                  --argjson pins "$updated_pins" \
                   --arg failures "$failures" \
                   --arg started "$started" \
                   --arg finished "$(date --iso-8601=seconds)" \
                   '{
                       status: $status,
                       stage: $stage,
+                      pins: $pins,
                       failedTargets: $failures,
                       started: $started,
                       finished: $finished
