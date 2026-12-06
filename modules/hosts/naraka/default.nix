@@ -1,24 +1,22 @@
-{
-  self,
-  inputs,
-  user,
-  ...
-}: {
-  flake.modules.nixos.naraka = {
-    imports = with self.modules.nixos; [
-      common
-      self.modules.nixos.user
-      networking
-      services
-      x86-boot
-      cachy-cache
-
-      naraka-secrets
-      naraka-disko
-      naraka-drives
-      hermes
-      builder
-    ];
+{ self, inputs, user, ... }: 
+let
+  inherit (builtins) attrValues;
+in {
+  modules.nixos.hosts.naraka = {
+    imports =
+         attrValues self.modules.nixos.common
+      ++ attrValues self.modules.nixos.networking
+      ++ attrValues self.modules.nixos.services
+      ++ attrValues self.modules.nixos.naraka-secrets
+      ++ [
+        self.modules.nixos.users.user
+        self.modules.nixos.boot.x86-boot
+        self.modules.nixos.cache.cachy-cache
+        self.modules.nixos.naraka.disko
+        self.modules.nixos.naraka.drives
+        self.modules.nixos.applications.hermes
+        self.modules.nixos.build.builder
+      ];
     system.stateVersion = "26.11";
     networking.hostName = "naraka";
     services.openssh = {
@@ -40,14 +38,14 @@
     zramSwap.enable = true;
   };
 
-  flake.nixosConfigurations.naraka = inputs.nixpkgs.lib.nixosSystem {
+  nixosConfigurations.naraka = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
     specialArgs = { inherit inputs user; };
     modules = [
-      self.modules.nixos.naraka
+      self.modules.nixos.hosts.naraka
       {
         home-manager.users.${user} = {
-          imports = [ self.modules.homeManager.hermes ];
+          imports = [ self.modules.home.services.hermes ];
           home.stateVersion = "26.11";
         };
       }
