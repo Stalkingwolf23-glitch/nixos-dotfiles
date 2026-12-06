@@ -1,5 +1,26 @@
+{
+  pins.bookorbit = {
+    url = "https://github.com/bookorbit/bookorbit";
+    flake = false;
+  };
+
+  modules.nixos.services.bookorbit = { config, pkgs, inputs, ... }: {
     services.bookorbit = {
       enable = true;
+      package =
+        (pkgs.bookorbit.override {
+          pnpm_11 = pkgs.pnpm_12;
+        }).overrideAttrs (old: {
+          preBuild = (old.preBuild or "") + ''
+            pnpm --filter @bookorbit/types build
+          '';
+          src = inputs.bookorbit;
+          version = "3.11.0";
+
+          pnpmDeps = old.pnpmDeps.overrideAttrs (_: {
+            outputHash = "sha256-EI9TouGwh/+fv5COhS5gAJkvdzwpn5ntvjx7OgzyJqk=";
+          });
+        });
       environment = {
         HOST = "127.0.0.1";
         PORT = 3001;
