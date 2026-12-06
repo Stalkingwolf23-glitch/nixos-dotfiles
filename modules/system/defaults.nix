@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.defaults = { pkgs, inputs, ... }: {
+{
+  modules.nixos.common.defaults = { pkgs, inputs, ... }: {
     environment.systemPackages = with pkgs; [
       cachix
       wget
@@ -20,6 +20,4 @@
       nixos.enable = false;
     };
   };
-
-  flake.modules.nixos.common.imports = [ self.modules.nixos.defaults ];
 }

@@ -1,5 +1,4 @@
 {
-  self,
   inputs,
   ...
 }: {
@@ -8,7 +7,7 @@
     ref = "cachix";
   };
 
-  flake.modules.nixos.umbriel = {
+  modules.nixos.compositor.umbriel = {
     lib,
     config,
     pkgs,
@@ -36,9 +35,7 @@
     };
   };
 
-  flake.modules.nixos.compositor.imports = [ self.modules.nixos.umbriel ];
-
-  flake.modules.homeManager.umbriel = {
+  modules.home.compositor.umbriel = {
     lib,
     config,
     ...
@@ -65,6 +62,4 @@
       };
     };
   };
-
-  flake.modules.homeManager.compositor.imports = [ self.modules.homeManager.umbriel ];
 }

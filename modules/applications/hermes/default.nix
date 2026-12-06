@@ -10,14 +10,14 @@
     mcp-nixos.url = "https://github.com/utensils/mcp-nixos";
   };
 
-  flake.modules.nixos.hermes = {
+  modules.nixos.applications.hermes = {
     nix.settings = {
       extra-substituters = [ "https://cache.numtide.com" ];
       extra-trusted-public-keys = [ "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" ];
     };
   };
 
-  flake.modules.homeManager.hermes = {
+  modules.home.services.hermes = {
     pkgs,
     inputs,
     lib,

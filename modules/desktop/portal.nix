@@ -1,11 +1,12 @@
-{ self, ... }: {
-  flake.modules.nixos.portal = { pkgs, ... }: {
+{
+  modules.nixos.compositor.portal = { pkgs, ... }: {
     xdg.portal = {
       enable = true;
       xdgOpenUsePortal = true;
       extraPortals = [ pkgs.xdg-desktop-portal-gtk pkgs.xdg-desktop-portal-termfilechooser ];
       config.common."org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
     };
+
     environment.etc."xdg/xdg-desktop-portal-termfilechooser/config".text = ''
       [filechooser]
       cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
@@ -17,6 +18,4 @@
       save_mode=last
     '';
   };
-
-  flake.modules.nixos.compositor.imports = [ self.modules.nixos.portal ];
 }

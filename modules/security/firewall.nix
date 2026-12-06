@@ -1,9 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.firewall = {
+{
+  modules.nixos.security.firewall = {
     networking.firewall.enable = true;
   };
-
-  flake.modules.nixos.security.imports = [
-    self.modules.nixos.firewall
-  ];
 }

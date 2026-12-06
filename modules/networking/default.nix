@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.networking = { pkgs, ... }: {
+  modules.nixos.networking.base = { pkgs, ... }: {
     networking = {
       networkmanager = {
         enable = true;

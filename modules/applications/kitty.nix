@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.kitty = {
+{
+  modules.home.applications.kitty = {
     programs.kitty = {
       enable = true;
       themeFile = "Catppuccin-Mocha";
@@ -38,8 +38,4 @@
       };
     };
   };
-
-  flake.modules.homeManager.applications.imports = [
-    self.modules.homeManager.kitty
-  ];
 }

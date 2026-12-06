@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.locale = {
+{
+  modules.nixos.common.locale = {
     i18n.defaultLocale = "en_SG.UTF-8";
     i18n.extraLocaleSettings = {
       LC_ADDRESS = "en_SG.UTF-8";
@@ -13,6 +13,4 @@
       LC_TIME = "en_SG.UTF-8";
     };
   };
-
-  flake.modules.nixos.common.imports = [ self.modules.nixos.locale ];
 }

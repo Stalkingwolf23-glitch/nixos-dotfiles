@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.fetch = { pkgs, ... }: {
+{
+  modules.home.terminal.fetch = { pkgs, ... }: {
     home.packages = [ pkgs.microfetch ];
     programs.fastfetch = {
       enable = true;
@@ -222,6 +222,4 @@
       '';
     };
   };
-
-  flake.modules.homeManager.terminal.imports = [ self.modules.homeManager.fetch ];
 }

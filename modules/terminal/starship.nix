@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.starship = {
+{
+  modules.home.terminal.starship = {
     programs.starship = {
       enable = true;
       enableZshIntegration = true;
@@ -96,8 +96,4 @@
       };
     };
   };
-
-  flake.modules.homeManager.terminal.imports = [
-    self.modules.homeManager.starship
-  ];
 }

@@ -1,11 +1,7 @@
-{
-  inputs,
-  self,
-  ...
-}: {
+{ inputs, ... }: {
   pins.aagl.url = "https://github.com/ezKEa/aagl-gtk-on-nix";
 
-  flake.modules.nixos.aagl = { lib, ... }: {
+  modules.nixos.gaming.aagl = { lib, ... }: {
     imports = [ inputs.aagl.nixosModules.default ];
     nix.settings = lib.mkMerge [
       inputs.aagl.nixConfig
@@ -19,13 +15,9 @@
     programs.honkers-railway-launcher.enable = true;
   };
 
-  flake.modules.nixos.gaming.imports = [ self.modules.nixos.aagl ];
-
-  flake.modules.nixos.aagl-preservation = { user, ... }: {
+  modules.nixos.preservation.aagl-preservation = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [ ".local/share/honkers-railway-launcher" ];
     };
   };
-
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.aagl-preservation ];
 }

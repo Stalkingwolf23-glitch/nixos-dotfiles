@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.tailscale = {
+{
+  modules.nixos.networking.tailscale = {
     config,
     lib,
     pkgs,
@@ -48,13 +48,9 @@
       };
     };
 
-  flake.modules.nixos.networking.imports = [ self.modules.nixos.tailscale ];
-
-  flake.modules.nixos.tailscale-preservation = {
+  modules.nixos.preservation.tailscale-preservation = {
     preservation.preserveAt."/persist".directories = [
       "/var/lib/tailscale"
     ];
   };
-
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.tailscale-preservation ];
 }

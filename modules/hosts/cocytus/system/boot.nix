@@ -1,4 +1,4 @@
-{ self, ... }: {
+{
   pins = {
     lanzaboote = {
       url = "https://github.com/nix-community/lanzaboote";
@@ -11,7 +11,7 @@
     };
   };
 
-  flake.modules.nixos.boot = {
+  modules.nixos.cocytus-system.boot = {
     pkgs,
     lib,
     inputs,
@@ -43,5 +43,4 @@
     environment.systemPackages = [ pkgs.sbctl ];
     services.bootvine.enable = true;
   };
-  flake.modules.nixos.cocytus-system.imports = [ self.modules.nixos.boot ];
 }

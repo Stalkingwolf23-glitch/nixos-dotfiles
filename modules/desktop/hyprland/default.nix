@@ -1,11 +1,11 @@
-{ self, ... }: {
+{
   # pins.hyprsplit = {
   #   url = "https://github.com/shezdy/hyprsplit";
   #   follows.nixpkgs = "nixpkgs";
   # };
 
   # Follows nixpkgs hyrpland instead of flake for stability
-  flake.modules.nixos.hyprland = {
+  modules.nixos.compositor.hyprland = {
     config,
     lib,
     ...
@@ -27,9 +27,7 @@
     };
   };
 
-  flake.modules.nixos.compositor.imports = [ self.modules.nixos.hyprland ];
-
-  flake.modules.homeManager.hyprland = {
+  modules.home.compositor.hyprland = {
     config,
     lib,
     pkgs,
@@ -103,6 +101,4 @@
       internal = true;
     };
   };
-
-  flake.modules.homeManager.compositor.imports = [ self.modules.homeManager.hyprland ];
 }

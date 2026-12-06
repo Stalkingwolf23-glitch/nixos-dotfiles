@@ -10,7 +10,7 @@
     };
   };
 
-  flake.modules.nixos.nvim = {
+  modules.nixos.terminal.nvim = {
     inputs,
     pkgs,
     ...

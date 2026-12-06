@@ -4,11 +4,7 @@
     follows.nixpkgs = "nixpkgs";
   };
 
-  flake.modules.nixos.preservation = {
-    config,
-    inputs,
-    ...
-  }: {
+  modules.nixos.preservation.base = { config, inputs, ... }: {
     imports = [ inputs.preservation.nixosModules.preservation ];
     preservation.enable = true;
 

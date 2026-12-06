@@ -1,7 +1,7 @@
 { self, ... }: {
-  flake.modules.nixos.naraka-disko = {
+  modules.nixos.naraka.disko = {
     imports = [
-      self.modules.nixos.disko-base
+      self.modules.nixos.storage.disko-base
       (import ../../../system/disko/_zfs.nix { persistence = false; })
       (import ./_pool.nix)
     ];

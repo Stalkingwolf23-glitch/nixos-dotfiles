@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.hardware = {
+  modules.nixos.cocytus.hardware = {
     lib,
     pkgs,
     ...

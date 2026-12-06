@@ -1,5 +1,5 @@
 { self, inputs, user, ... }: {
-  flake.modules.nixos.user = {
+  modules.nixos.users.user = {
     imports = [ inputs.home-manager.nixosModules.default ];
 
     users.users.${user}.isNormalUser = true;
@@ -9,7 +9,7 @@
       extraSpecialArgs = { inherit inputs user; };
 
       users.${user} = {
-        imports = [ self.modules.homeManager.terminal ];
+        imports = builtins.attrValues self.modules.home.terminal;
 
         home = {
           username = user;

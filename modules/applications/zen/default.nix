@@ -1,4 +1,4 @@
-{ self, ... }: {
+{
   pins = {
     zen-browser = {
       url = "https://github.com/0xc000022070/zen-browser-flake";
@@ -18,7 +18,7 @@
     };
   };
 
-  flake.modules.homeManager.zen = { inputs, ... }: {
+  modules.home.applications.zen = { inputs, ... }: {
     imports = [
       inputs.zen-browser.homeModules.beta
       ./_bookmarks.nix
@@ -36,13 +36,9 @@
     programs.zen-browser.enable = true;
   };
 
-  flake.modules.homeManager.applications.imports = [ self.modules.homeManager.zen ];
-
-  flake.modules.nixos.zen-preservation = { user, ... }: {
+  modules.nixos.preservation.zen-preservation = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [ ".config/zen" ];
     };
   };
-
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.zen-preservation ];
 }

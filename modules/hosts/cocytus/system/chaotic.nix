@@ -1,14 +1,10 @@
-{
-  inputs,
-  self,
-  ...
-}: {
+{ inputs, ... }: {
   pins.chaotic = {
     url = "https://github.com/chaotic-cx/nyx";
     ref = "nyxpkgs-unstable";
   };
 
-  flake.modules.nixos.chaotic = {
+  modules.nixos.cocytus-system.chaotic = {
     nixpkgs.overlays = [
       inputs.chaotic.overlays.default
     ];
@@ -21,5 +17,4 @@
 
     nixpkgs.config.allowUnfree = true;
   };
-  flake.modules.nixos.cocytus-system.imports = [ self.modules.nixos.chaotic ];
 }

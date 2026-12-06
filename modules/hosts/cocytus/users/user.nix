@@ -1,13 +1,18 @@
-{ self, user, ... }: {
-  flake.modules.homeManager.cocytus-user = {
-    imports = with self.modules.homeManager; [
-      desktop
-      applications
-      compositor
-      gaming
-      syncthing
-      git
-    ];
+{ user, self, ... }:
+let
+  inherit (builtins) attrValues;
+in {
+  modules.home.hosts.cocytus = {
+    imports =
+      attrValues self.modules.home.style
+      ++ attrValues self.modules.home.applications
+      ++ attrValues self.modules.home.music
+      ++ attrValues self.modules.home.compositor
+      ++ attrValues self.modules.home.gaming
+      ++ [
+        self.modules.home.cocytus.syncthing
+        self.modules.home.common.git
+      ];
 
     home.stateVersion = "26.05";
 
@@ -20,7 +25,7 @@
     };
   };
 
-  flake.modules.nixos.home-preservation = {
+  modules.nixos.preservation.home-preservation = {
     preservation.preserveAt."/persist".users.${user} = {
       commonMountOptions = [ "x-gvfs-trash" ];
 
@@ -35,6 +40,4 @@
       ];
     };
   };
-
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.home-preservation ];
 }

@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.time = {
+{
+  modules.nixos.common.time = {
     time.timeZone = "Asia/Singapore";
 
     services.ntpd-rs = {
@@ -40,6 +40,4 @@
       };
     };
   };
-
-  flake.modules.nixos.common.imports = [ self.modules.nixos.time ];
 }

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.phylactery-installer = { pkgs, ... }: {
+  modules.nixos.phylactery.installer = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       btop
       pciutils

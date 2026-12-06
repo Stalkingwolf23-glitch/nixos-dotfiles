@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.nh = {
+{
+  modules.home.terminal.nh = {
     config,
     pkgs,
     ...
@@ -12,8 +12,4 @@
       clean.extraArgs = "--keep 5 --optimise";
     };
   };
-
-  flake.modules.homeManager.terminal.imports = [
-    self.modules.homeManager.nh
-  ];
 }

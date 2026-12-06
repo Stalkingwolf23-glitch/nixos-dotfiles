@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.naraka-drives = {
+  modules.nixos.naraka.drives = {
     fileSystems = {
       "/raurava" = {
         device = "raurava";

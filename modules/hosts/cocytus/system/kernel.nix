@@ -4,19 +4,14 @@
     ref = "release";
   };
 
-  flake.modules.nixos.cachy-cache = {
+  modules.nixos.cache.cachy-cache = {
     nix.settings.substituters = [ "https://cache.lantian.pub/lantian" ];
     nix.settings.trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
   };
 
-  flake.modules.nixos.kernel = {
-    pkgs,
-    inputs,
-    config,
-    ...
-  }: {
+  modules.nixos.cocytus-system.kernel = { pkgs, inputs, config, ... }: {
     nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
-    imports = [ self.modules.nixos.cachy-cache ];
+    imports = [ self.modules.nixos.cache.cachy-cache ];
 
     boot = {
       kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v3;
@@ -51,6 +46,4 @@
       ];
     };
   };
-
-  flake.modules.nixos.cocytus-system.imports = [ self.modules.nixos.kernel ];
 }

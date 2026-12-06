@@ -1,6 +1,5 @@
 {
   inputs,
-  self,
   ...
 }: {
   pins.rgd = {
@@ -8,7 +7,7 @@
     flake = false;
   };
 
-  flake.modules.homeManager.gameLauncher = { pkgs, ... }: {
+  modules.home.gaming.gameLauncher = { pkgs, ... }: {
     imports = [
       ./_script.nix
       ./_theme.nix
@@ -28,6 +27,4 @@
       rgd
     ];
   };
-
-  flake.modules.homeManager.gaming.imports = [ self.modules.homeManager.gameLauncher ];
 }

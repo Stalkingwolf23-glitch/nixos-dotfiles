@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.yazi = { pkgs, ... }: {
+{
+  modules.home.terminal.yazi = { pkgs, ... }: {
     imports = [
       ./_initlua.nix
       ./_keymap.nix
@@ -25,8 +25,4 @@
       };
     };
   };
-
-  flake.modules.homeManager.terminal.imports = [
-    self.modules.homeManager.yazi
-  ];
 }

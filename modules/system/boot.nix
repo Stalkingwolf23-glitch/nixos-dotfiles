@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.x86-boot = {
+  modules.nixos.boot.x86-boot = {
     boot.loader = {
       systemd-boot = {
         enable = true;

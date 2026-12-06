@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.karakeep = {
+{
+  modules.nixos.services.karakeep = {
     services.karakeep = {
       enable = true;
       extraEnvironment = {
@@ -10,6 +10,4 @@
     };
     services.tailscale.localServe.karakeep = 3002;
   };
-
-  flake.modules.nixos.services.imports = [ self.modules.nixos.karakeep ];
 }

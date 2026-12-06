@@ -1,4 +1,4 @@
-inputs: final: prev: {
+inputs: _final: prev: {
   rgd = prev.callPackage (
     {
       rustPlatform,

@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.gtk = { pkgs, ... }: {
+{
+  modules.home.style.gtk = { pkgs, ... }: {
     gtk = {
       enable = true;
       colorScheme = "dark";
@@ -27,8 +27,4 @@
 
     dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
   };
-
-  flake.modules.homeManager.style.imports = [
-    self.modules.homeManager.gtk
-  ];
 }

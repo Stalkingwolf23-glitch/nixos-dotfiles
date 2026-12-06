@@ -4,7 +4,7 @@
     follows.nixpkgs = "nixpkgs";
   };
 
-  flake.modules.nixos.disko-base = { inputs, ... }: {
+  modules.nixos.storage.disko-base = { inputs, ... }: {
     imports = [
       inputs.disko.nixosModules.disko
     ];

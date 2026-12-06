@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.greeter = {
+{
+  modules.nixos.compositor.greeter = {
     pkgs,
     user,
     ...
@@ -21,8 +21,4 @@
 
     security.pam.services.greetd.enableGnomeKeyring = true;
   };
-
-  flake.modules.nixos.compositor.imports = [
-    self.modules.nixos.greeter
-  ];
 }

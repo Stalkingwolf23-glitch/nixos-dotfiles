@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.hardening = {
+{
+  modules.nixos.security.hardening = {
     boot.kernel.sysctl = {
       "kernel.kptr_restrict" = 1;
       "kernel.yama.ptrace_scope" = 1;
@@ -35,8 +35,4 @@
       '';
     };
   };
-
-  flake.modules.nixos.security.imports = [
-    self.modules.nixos.hardening
-  ];
 }

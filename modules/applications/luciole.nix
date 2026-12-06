@@ -1,10 +1,10 @@
-{self,...}: {
+{
   pins.luciole = {
     url = "https://github.com/noctalia-dev/luciole";
     ref = "cachix";
   };
 
-  flake.modules.homeManager.luciole = {inputs, ...}: {
+  modules.home.applications.luciole = {inputs, ...}: {
     imports = [ inputs.luciole.homeModules.default ];
 
     programs.luciole = {
@@ -40,13 +40,10 @@
     };
   };
 
-  flake.modules.homeManager.applications.imports = [self.modules.homeManager.luciole];
-
-  flake.modules.nixos.luciole-preservation = { user, ... }: {
+  modules.nixos.preservation.luciole = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
-      directories = [ ".local/state/luciole" ];
+      directories = [ ".local/state/luciole" ]; 
+      files = [ ".config/gtk-3.0/bookmarks" ];
     };
   };
-
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.luciole-preservation ];
 }

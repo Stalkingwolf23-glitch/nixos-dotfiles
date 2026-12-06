@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.equibop = {
+{
+  modules.home.applications.equibop = {
     imports = [
       ./_plugins.nix
       ./themes/_default.nix
@@ -47,15 +47,9 @@
     };
   };
 
-  flake.modules.homeManager.applications.imports = [
-    self.modules.homeManager.equibop
-  ];
-
-  flake.modules.nixos.equibop-preservation = { user, ... }: {
+  modules.nixos.preservation.equibop-preservation = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [ ".config/equibop" ];
     };
   };
-
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.equibop-preservation ];
 }

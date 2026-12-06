@@ -1,5 +1,5 @@
-{ self, user, ... }: {
-  flake.modules.nixos.builder = { config, pkgs, inputs, ... }:
+{ user, ... }: {
+  modules.nixos.build.builder = { config, pkgs, inputs, ... }:
     let
       builder = pkgs.writeShellApplication {
         name = "nightly-build";
@@ -246,12 +246,10 @@
       programs.ssh.knownHosts."github.com".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
     };
 
-  flake.modules.nixos.builder-secrets = {
+  modules.nixos.naraka-secrets.builder-secrets = {
     security.nix-secrets.secrets = {
       discord_webapp.recipients = [ "naraka" ];
       ssh.recipients = [ "naraka" ];
     };
   };
-
-  flake.modules.nixos.naraka-secrets.imports = [ self.modules.nixos.builder-secrets ];
 }

@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.tools = { pkgs, ... }: {
+{
+  modules.home.terminal.tools = { pkgs, ... }: {
     home.packages = with pkgs; [
       gallery-dl
       cava
@@ -36,15 +36,9 @@
     };
   };
 
-  flake.modules.homeManager.terminal.imports = [
-    self.modules.homeManager.tools
-  ];
-
-  flake.modules.nixos.tools-preservation = { user, ... }: {
+  modules.nixos.preservation.tools-preservation = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [ ".local/state/lazygit" ];
     };
   };
-
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.tools-preservation ];
 }

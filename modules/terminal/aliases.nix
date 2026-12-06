@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.aliases = {
+{
+  modules.home.terminal.aliases = {
     home.shellAliases = {
       cat = "bat";
       nixos = "z ~/local/nixos";
@@ -8,8 +8,4 @@
       clean = "nh clean all --keep 5 --optimise";
     };
   };
-
-  flake.modules.homeManager.terminal.imports = [
-    self.modules.homeManager.aliases
-  ];
 }

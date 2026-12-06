@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.cocytus-hardware-configuration = {
+  modules.nixos.cocytus.hardware-configuration = {
     config,
     lib,
     modulesPath,

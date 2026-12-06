@@ -1,5 +1,5 @@
-{ self, user, ... }: {
-  flake.modules.homeManager.syncthing = {
+{ user, ... }: {
+  modules.home.cocytus.syncthing = {
     services.syncthing = {
       enable = true;
       settings = {
@@ -32,7 +32,7 @@
     };
   };
 
-  flake.modules.nixos.syncthing-preservation = {
+  modules.nixos.preservation.syncthing-preservation = {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [
         "Documents/sync"
@@ -41,6 +41,4 @@
       ];
     };
   };
-
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.syncthing-preservation ];
 }

@@ -1,6 +1,6 @@
 { self, ... }: {
-  flake.modules.nixos.navidrome = {
-    imports = [ self.modules.nixos.spindle ];
+  modules.nixos.services.navidrome = {
+    imports = [ self.modules.nixos.media.spindle ];
 
     services.navidrome = {
       enable = true;
@@ -21,6 +21,4 @@
     };
     services.tailscale.localServe.navidrome = 4533;
   };
-
-  flake.modules.nixos.services.imports = [ self.modules.nixos.navidrome ];
 }

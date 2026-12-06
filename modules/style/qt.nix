@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.qt = { config, ... }:
+{
+  modules.home.style.qt = { config, ... }:
     let
       qt5Font = ''"Maple Mono NF CN,12,-1,5,50,0,0,0,0,0"'';
       qt6Font = ''"Maple Mono NF CN,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0"'';
@@ -61,8 +61,4 @@
         };
       };
     };
-
-  flake.modules.homeManager.style.imports = [
-    self.modules.homeManager.qt
-  ];
 }

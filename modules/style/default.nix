@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.style = { ... }: {
+{
+  modules.home.style.environment = {
     home.sessionVariables = {
       GTK_THEME = "adw-gtk3-dark";
       QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
@@ -7,8 +7,4 @@
       QT_QPA_PLATFORM = "wayland;xcb";
     };
   };
-
-  flake.modules.homeManager.desktop.imports = [
-    self.modules.homeManager.style
-  ];
 }

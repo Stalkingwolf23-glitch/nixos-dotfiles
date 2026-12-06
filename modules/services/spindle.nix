@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.spindle = {
+{
+  modules.nixos.media.spindle = {
     inputs,
     config,
     pkgs,
@@ -51,11 +51,9 @@
     services.tailscale.localServe.spindle = 3590;
   };
 
-  flake.modules.nixos.spindle-secrets = {
+  modules.nixos.naraka-secrets.spindle-secrets = {
     security.nix-secrets.secrets = {
       spindle-env.recipients = [ "naraka" ];
     };
   };
-
-  flake.modules.nixos.naraka-secrets.imports = [ self.modules.nixos.spindle-secrets ];
 }

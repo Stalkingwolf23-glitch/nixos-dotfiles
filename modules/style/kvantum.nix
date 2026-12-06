@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.kvantum = { pkgs, ... }:
+{
+  modules.home.style.kvantum = { pkgs, ... }:
     let
       kvantum = pkgs.fetchFromGitHub {
         owner = "catppuccin";
@@ -42,6 +42,4 @@
         ".config/Kvantum/catppuccin-mocha-blue/catppuccin-mocha-blue.kvconfig".text = blurConfig;
       };
     };
-
-  flake.modules.homeManager.style.imports = [ self.modules.homeManager.kvantum ];
 }

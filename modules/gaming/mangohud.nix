@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.mangohud = {
+{
+  modules.home.gaming.mangohud = {
     programs.mangohud.enable = true;
     programs.mangohud.settings = {
       horizontal = true;
@@ -45,6 +45,4 @@
       # time_format = "%R";
     };
   };
-
-  flake.modules.homeManager.gaming.imports = [ self.modules.homeManager.mangohud ];
 }

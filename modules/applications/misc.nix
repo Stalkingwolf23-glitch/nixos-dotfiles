@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.misc = { pkgs, ... }: {
+{
+  modules.home.applications.misc = { pkgs, ... }: {
     home.packages = with pkgs; [
       # moonlight-qt # Just for streaming from laptop when needed
       wlr-randr
@@ -17,9 +17,7 @@
     ];
   };
 
-  flake.modules.homeManager.applications.imports = [ self.modules.homeManager.misc ];
-
-  flake.modules.nixos.apps-preservation = { user, ... }: {
+  modules.nixos.preservation.apps = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [
         ".config/obsidian"
@@ -28,6 +26,4 @@
       files = [];
     };
   };
-
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.apps-preservation ];
 }

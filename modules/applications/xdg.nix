@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.xdg = {
+{
+  modules.home.applications.xdg = {
     xdg.userDirs = {
       enable = true;
       desktop = null;
@@ -43,6 +43,4 @@
       };
     };
   };
-
-  flake.modules.homeManager.applications.imports = [ self.modules.homeManager.xdg ];
 }

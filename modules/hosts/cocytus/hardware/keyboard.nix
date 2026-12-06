@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.keyboard = { pkgs, ... }: {
+  modules.nixos.hardware.keyboard = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       via
     ];

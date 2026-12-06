@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.compositor = { lib, ... }: {
+  modules.nixos.compositor.options = { lib, ... }: {
     options.compositor = lib.mkOption {
       type = lib.types.enum [
         "hyprland"
@@ -11,7 +11,7 @@
     };
   };
 
-  flake.modules.homeManager.compositor = { lib, ... }: {
+  modules.home.compositor.options = { lib, ... }: {
     options.compositor = lib.mkOption {
       type = lib.types.enum [
         "hyprland"

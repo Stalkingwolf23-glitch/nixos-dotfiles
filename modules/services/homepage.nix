@@ -1,8 +1,8 @@
-{ self, ... }: {
-  flake.modules.nixos.homepage = {config, lib, ...}: {
+{
+  modules.nixos.services.homepage = {config, lib, ...}: {
     services.homepage-dashboard = {
       enable = true;
-      environmentFile = config.security.nix-secrets.secrets.homepage-env.path;
+      environmentFiles = [ config.security.nix-secrets.secrets.homepage-env.path ];
       allowedHosts = "naraka.tail090b60.ts.net";
       listenPort = 8082;
 
@@ -148,13 +148,9 @@
 
   };
 
-  flake.modules.nixos.services.imports = [ self.modules.nixos.homepage ];
-
-  flake.modules.nixos.homepage-secrets = {
+  modules.nixos.naraka-secrets.homepage-secrets = {
     security.nix-secrets.secrets = {
       homepage-env.recipients = [ "naraka" ];
     };
   };
-
-  flake.modules.nixos.naraka-secrets.imports = [ self.modules.nixos.homepage-secrets ];
 }

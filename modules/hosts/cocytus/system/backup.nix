@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.backup = {
+{
+  modules.nixos.cocytus-system.backup = {
     services.sanoid = {
       enable = true;
 
@@ -39,6 +39,4 @@
     };
     systemd.timers."syncoid-home".timerConfig.Persistent = true;
   };
-
-  flake.modules.nixos.cocytus-system.imports = [ self.modules.nixos.backup ];
 }

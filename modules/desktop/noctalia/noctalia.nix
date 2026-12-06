@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.noctalia = {
+{
+  modules.home.compositor.noctalia = {
     imports = [ ./_settings.nix ];
 
     programs.noctalia = {
@@ -7,15 +7,9 @@
     };
   };
 
-  flake.modules.homeManager.compositor.imports = [
-    self.modules.homeManager.noctalia
-  ];
-
-  flake.modules.nixos.noctalia-preservation = { user, ... }: {
+  modules.nixos.preservation.noctalia-preservation = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [ ".local/state/noctalia" ];
     };
   };
-
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.noctalia-preservation ];
 }

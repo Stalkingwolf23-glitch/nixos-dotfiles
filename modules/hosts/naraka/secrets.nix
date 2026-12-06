@@ -4,7 +4,7 @@
     follows.nixpkgs = "nixpkgs";
   };
 
-  flake.modules.nixos.naraka-secrets = { inputs, ... }: {
+  modules.nixos.naraka-secrets.base = { inputs, ... }: {
     imports = [ inputs.nix-secrets.nixosModules.default ];
 
     security.nix-secrets = {

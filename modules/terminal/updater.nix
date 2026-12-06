@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.updater = { pkgs, user, ... }: {
+{
+  modules.home.terminal.updater = { pkgs, user, ... }: {
     home.packages = [
       (pkgs.writeShellApplication {
         name = "update";
@@ -27,6 +27,4 @@
       })
     ];
   };
-
-  flake.modules.homeManager.terminal.imports = [ self.modules.homeManager.updater ];
 }

@@ -1,11 +1,7 @@
-{
-  self,
-  user,
-  ...
-}: {
+{ user, ... }: {
   pins.sonora.url = "https://github.com/sonorahq/sonora";
 
-  flake.modules.homeManager.scrobbler = {
+  modules.home.music.scrobbler = {
     pkgs,
     inputs,
     ...
@@ -64,9 +60,8 @@
     };
   };
 
-  flake.modules.homeManager.applications.imports = [ self.modules.homeManager.scrobbler ];
 
-  flake.modules.nixos.music-preservation = {
+  modules.nixos.preservation.music = {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [
         ".config/MusicBrainz"
@@ -86,9 +81,7 @@
     };
   };
 
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.music-preservation ];
-
-  flake.modules.nixos.music-secrets = {
+  modules.nixos.secrets.music = {
     security.nix-secrets.secrets = {
       lastfm_key = {
         recipients = [ "cocytus" ];
@@ -104,6 +97,4 @@
       };
     };
   };
-
-  flake.modules.nixos.cocytus-secrets.imports = [ self.modules.nixos.music-secrets ];
 }

@@ -1,9 +1,8 @@
 {
-  self,
   user,
   ...
 }: {
-  flake.modules.nixos.hermes-desktop = {
+  modules.nixos.applications.hermes-desktop = {
     pkgs,
     inputs,
     ...
@@ -12,12 +11,10 @@
     environment.systemPackages = [ pkgs.llm-agents.hermes-desktop ];
   };
 
-  flake.modules.nixos.hermes-desktop-preservation = {
+  modules.nixos.preservation.hermes-desktop-preservation = {
     preservation.preserveAt."/persist".users.${user}.directories = [
       ".config/Hermes"
       ".hermes"
     ];
   };
-
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.hermes-desktop-preservation ];
 }

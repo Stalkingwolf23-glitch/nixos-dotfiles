@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.niri = {
+{
+  modules.nixos.compositor.niri = {
     config,
     inputs,
     lib,
@@ -26,9 +26,7 @@
     };
   };
 
-  flake.modules.nixos.compositor.imports = [ self.modules.nixos.niri ];
-
-  flake.modules.homeManager.niri = {
+  modules.home.compositor.niri = {
     lib,
     config,
     ...
@@ -49,9 +47,5 @@
         "niri/misc.kdl".source = ./niri/misc.kdl;
       };
     };
-
-    flake.modules.homeManager.compositor.imports = [
-      self.modules.homeManager.niri
-    ];
   };
 }

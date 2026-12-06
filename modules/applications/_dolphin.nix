@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.dolphin = { pkgs, ... }: {
+{
+  modules.home.applications.dolphin = { pkgs, ... }: {
 
     home.packages = with pkgs; [
       kdePackages.dolphin
@@ -469,9 +469,7 @@
     '';
   };
 
-  # flake.modules.homeManager.applications.imports = [ self.modules.homeManager.dolphin ];
-
-  flake.modules.nixos.dolphin-preservation = { user, ... }: {
+  modules.nixos.preservation.dolphin = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [
         ".local/share/dolphin/view_properties"
@@ -479,6 +477,4 @@
       ];
     };
   };
-
-  flake.modules.nixos.preservation.imports = [ self.modules.nixos.dolphin-preservation ];
 }

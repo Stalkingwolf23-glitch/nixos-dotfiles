@@ -1,5 +1,5 @@
-{ self, inputs, ... }: {
-  flake.modules.homeManager.cursor = {
+{ inputs, ... }: {
+  modules.home.style.cursor = {
     config,
     lib,
     pkgs,
@@ -26,7 +26,4 @@
       ];
     };
   };
-  flake.modules.homeManager.style.imports = [
-    self.modules.homeManager.cursor
-  ];
 }

@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.gallery-dl = {
+{
+  modules.home.terminal.gallery-dl = {
     programs.gallery-dl = {
       enable = true;
       settings = {
@@ -7,8 +7,4 @@
       };
     };
   };
-
-  flake.modules.homeManager.terminal.imports = [
-    self.modules.homeManager.gallery-dl
-  ];
 }

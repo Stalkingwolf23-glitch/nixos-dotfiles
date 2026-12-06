@@ -1,9 +1,5 @@
-{
-  self,
-  user,
-  ...
-}: {
-  flake.modules.nixos.copyparty = {
+{ user, ... }: {
+  modules.nixos.services.copyparty = {
     lib,
     pkgs,
     ...
@@ -62,13 +58,13 @@
     services.tailscale.localServe.copyparty = 3923;
   };
 
-  flake.modules.nixos.services.imports = [ self.modules.nixos.copyparty ];
-
-  flake.modules.nixos.copyparty-mount = { config, ... }: {
+  modules.nixos.mounts.copyparty-mount = { config, ... }: {
     fileSystems."/mnt/naraka/raurava" = {
       device = "//naraka/raurava";
       fsType = "cifs";
       options = [
+        "x-gvfs-show"
+        "x-gvfs-name=Raurava"
         "_netdev"
         "noauto"
         "x-systemd.automount"
@@ -83,7 +79,7 @@
     };
   };
 
-  flake.modules.nixos.nasmnt-secrets = {
+  modules.nixos.cocytus-secrets.nasmnt-secrets = {
     security.nix-secrets.secrets = {
       naraka-smb = {
         recipients = [ "cocytus" ];
@@ -92,6 +88,4 @@
       };
     };
   };
-
-  flake.modules.nixos.cocytus-secrets.imports = [ self.modules.nixos.nasmnt-secrets ];
 }

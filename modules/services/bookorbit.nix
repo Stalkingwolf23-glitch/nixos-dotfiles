@@ -1,5 +1,3 @@
-{ self, ... }: {
-  flake.modules.nixos.bookorbit = { config, ... }: {
     services.bookorbit = {
       enable = true;
       environment = {
@@ -16,13 +14,9 @@
     services.tailscale.localServe.bookorbit = 3001;
   };
 
-  flake.modules.nixos.services.imports = [ self.modules.nixos.bookorbit ];
-
-  flake.modules.nixos.bookorbit-secrets = {
+  modules.nixos.naraka-secrets.bookorbit-secrets = {
     security.nix-secrets.secrets = {
       bookorbit-env.recipients = [ "naraka" ];
     };
   };
-
-  flake.modules.nixos.naraka-secrets.imports = [ self.modules.nixos.bookorbit-secrets ];
 }

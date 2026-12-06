@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.git = { config, pkgs, ... }: {
+{
+  modules.home.common.git = { config, pkgs, ... }: {
     home.packages = [ pkgs.git ];
     programs.git = {
       enable = true;

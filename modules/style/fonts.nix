@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.fonts = { config, lib, pkgs, ... }: {
+{
+  modules.home.style.fonts = { config, lib, pkgs, ... }: {
     home.packages = [ pkgs.maple-mono.NF-CN-unhinted ];
     fonts = {
       fontconfig = {
@@ -16,6 +16,4 @@
       name = "Maple Mono NF CN";
     };
   };
-
-  flake.modules.homeManager.style.imports = [ self.modules.homeManager.fonts ];
 }

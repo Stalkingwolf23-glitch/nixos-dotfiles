@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.homeManager.eza = {
+{
+  modules.home.terminal.eza = {
     programs.eza = {
       enable = true;
       enableZshIntegration = true;
@@ -12,6 +12,4 @@
       ];
     };
   };
-
-  flake.modules.homeManager.terminal.imports = [ self.modules.homeManager.eza ];
 }

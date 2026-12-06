@@ -1,7 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.gsr = {
+{
+  modules.nixos.gaming.gsr = {
     programs.gpu-screen-recorder.enable = true;
   };
-
-  flake.modules.nixos.gaming.imports = [ self.modules.nixos.gsr ];
 }

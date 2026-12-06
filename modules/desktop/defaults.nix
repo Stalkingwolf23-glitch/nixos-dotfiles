@@ -1,5 +1,5 @@
-{ self, ... }: {
-  flake.modules.nixos.utils = { pkgs, ... }: {
+{
+  modules.nixos.desktop.utils = { pkgs, ... }: {
     services.dbus = {
       enable = true;
       packages = [ pkgs.dconf ];
@@ -27,6 +27,4 @@
 
     programs.gdk-pixbuf.modulePackages = [ pkgs.librsvg ];
   };
-
-  flake.modules.nixos.desktop.imports = [ self.modules.nixos.utils ];
 }
