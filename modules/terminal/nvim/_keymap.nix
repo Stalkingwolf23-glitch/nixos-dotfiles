@@ -62,15 +62,16 @@
         {
           mode = "x";
           key = "p";
-          action = "p`[v`]=";
+          action = "P";
           desc = "Paste without replacing clipboard";
         }
         {
-          mode = "n";
-          key = "p";
-          action = "p`[v`]=";
-          desc = "Paste and reindent";
+          mode = "x";
+          key = "P";
+          action = "p";
+          desc = "Paste without replacing clipboard";
         }
+
         {
           mode = "n";
           key = "<Esc>";
