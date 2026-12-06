@@ -33,6 +33,7 @@ in {
         "jid1-xUfzOsOFlzSOXg@jetpack" = "reddit-enhancement-suite";
         "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}" = "styl-us";
         "redirector@einaregilsson.com" = "redirector";
+        "addon@karakeep.app" = "karakeep";
       }
       // {
         "{6706d386-2d33-4e1e-bbf1-51b9e1ce47e1}" = {
