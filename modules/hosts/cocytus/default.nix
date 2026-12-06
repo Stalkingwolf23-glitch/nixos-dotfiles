@@ -54,7 +54,7 @@ in {
       {
         home-manager = {
           users.${user} = self.modules.home.hosts.cocytus;
-          backupFileExtension = null;
+          backupFileExtension = "backup";
         };
       }
     ];
