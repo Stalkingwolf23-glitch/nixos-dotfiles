@@ -42,8 +42,10 @@
 
   modules.nixos.preservation.luciole = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
-      directories = [ ".local/state/luciole" ]; 
-      files = [ ".config/gtk-3.0/bookmarks" ];
+      directories = [
+        ".local/state/luciole"
+        ".config/gtk-3.0"
+      ];
     };
   };
 }
