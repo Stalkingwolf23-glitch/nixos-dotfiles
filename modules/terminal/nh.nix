@@ -1,9 +1,5 @@
 {
-  modules.home.terminal.nh = {
-    config,
-    pkgs,
-    ...
-  }: {
+  modules.home.terminal.nh = { config, pkgs, ... }: {
     programs.nh = {
       enable = true;
       package = pkgs.nh;

@@ -10,11 +10,7 @@
     };
   };
 
-  modules.nixos.terminal.nvim = {
-    inputs,
-    pkgs,
-    ...
-  }: {
+  modules.nixos.terminal.nvim = { inputs, pkgs, ... }: {
     imports = [ inputs.nvf.nixosModules.default ];
 
     programs.nvf = {

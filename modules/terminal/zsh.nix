@@ -1,9 +1,5 @@
 {
-  modules.home.terminal.zsh = {
-    pkgs,
-    lib,
-    ...
-  }: {
+  modules.home.terminal.zsh = { pkgs, lib, ... }: {
     programs.zsh = {
       enable = true;
       completionInit = "autoload -U compinit && compinit -i";
@@ -94,7 +90,7 @@
     users.defaultUserShell = pkgs.zsh;
   };
 
-  modules.nixos.preservation.zsh-preservation = { user, ... }: {
+  modules.nixos.preservation.zsh = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [ ".local/share/zoxide" ];
       files = [ ".zsh_history" ];

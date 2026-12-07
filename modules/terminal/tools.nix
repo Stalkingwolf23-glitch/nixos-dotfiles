@@ -24,19 +24,9 @@
       moor
       nix-tree
     ];
-
-    programs.tealdeer = {
-      enable = true;
-      settings.updates.auto_update = true;
-    };
-
-    programs.atuin = {
-      enable = true;
-      enableZshIntegration = true;
-    };
   };
 
-  modules.nixos.preservation.tools-preservation = { user, ... }: {
+  modules.nixos.preservation.tools = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [ ".local/state/lazygit" ];
     };
