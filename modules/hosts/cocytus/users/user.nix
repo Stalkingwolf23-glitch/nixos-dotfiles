@@ -38,6 +38,8 @@ in {
         ".ssh"
         ".cache/thumbnails"
       ];
+
+      files = [ ".windows-serial" ];
     };
   };
 }

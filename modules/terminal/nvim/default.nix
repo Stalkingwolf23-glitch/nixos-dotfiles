@@ -34,4 +34,13 @@
       };
     };
   };
+
+  modules.nixos.preservation.nvim = {user, ...}: {
+    preservation.preserveAt."/persist".users.${user} = {
+      directories = [
+        ".local/state/nvim"
+        ".local/state/nvf"
+      ];
+    };
+  };
 }

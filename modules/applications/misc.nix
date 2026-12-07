@@ -22,8 +22,8 @@
       directories = [
         ".config/obsidian"
         ".local/share/applications"
+        ".config/qimgv"
       ];
-      files = [];
     };
   };
 }
