@@ -47,7 +47,7 @@
     };
   };
 
-  modules.nixos.preservation.equibop-preservation = { user, ... }: {
+  modules.nixos.preservation.equibop = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [ ".config/equibop" ];
     };

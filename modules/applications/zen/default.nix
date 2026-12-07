@@ -36,7 +36,7 @@
     programs.zen-browser.enable = true;
   };
 
-  modules.nixos.preservation.zen-preservation = { user, ... }: {
+  modules.nixos.preservation.zen = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [ ".config/zen" ];
     };

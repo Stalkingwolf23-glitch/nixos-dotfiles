@@ -6,13 +6,13 @@
     ];
   };
 
-  modules.nixos.preservation.launcher-preservation = { user, ... }: {
+  modules.nixos.preservation.launcher = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [
         ".config/r2modman"
         ".config/r2modmanPlus-local"
         ".local/share/faugus-launcher"
-        ".local/config/faugus-launcher"
+        ".config/faugus-launcher"
         ".local/share/umu"
       ];
     };

@@ -25,7 +25,7 @@ in {
     };
   };
 
-  modules.nixos.preservation.home-preservation = {
+  modules.nixos.preservation.home = {
     preservation.preserveAt."/persist".users.${user} = {
       commonMountOptions = [ "x-gvfs-trash" ];
 

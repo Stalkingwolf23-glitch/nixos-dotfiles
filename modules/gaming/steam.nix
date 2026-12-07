@@ -34,7 +34,7 @@
     };
   };
 
-  modules.nixos.preservation.steam-preservation = { user, ... }: {
+  modules.nixos.preservation.steam = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [
         ".local/share/Steam"

@@ -32,7 +32,7 @@
     };
   };
 
-  modules.nixos.preservation.syncthing-preservation = {
+  modules.nixos.preservation.syncthing = {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [
         "Documents/sync"

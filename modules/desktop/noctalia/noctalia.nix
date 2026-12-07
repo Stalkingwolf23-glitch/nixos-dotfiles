@@ -7,7 +7,7 @@
     };
   };
 
-  modules.nixos.preservation.noctalia-preservation = { user, ... }: {
+  modules.nixos.preservation.noctalia = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [ ".local/state/noctalia" ];
     };

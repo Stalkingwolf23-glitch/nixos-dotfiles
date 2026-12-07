@@ -48,7 +48,7 @@
       };
     };
 
-  modules.nixos.preservation.tailscale-preservation = {
+  modules.nixos.preservation.tailscale = {
     preservation.preserveAt."/persist".directories = [
       "/var/lib/tailscale"
     ];

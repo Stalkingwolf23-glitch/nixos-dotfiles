@@ -15,7 +15,7 @@
     programs.honkers-railway-launcher.enable = true;
   };
 
-  modules.nixos.preservation.aagl-preservation = { user, ... }: {
+  modules.nixos.preservation.aagl = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [ ".local/share/honkers-railway-launcher" ];
     };
