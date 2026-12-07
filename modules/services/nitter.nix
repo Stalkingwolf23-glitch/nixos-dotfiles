@@ -1,9 +1,4 @@
 {
-  pins.nixpkgs-nitter = {
-    url = "https://github.com/NixOS/nixpkgs";
-    rev = "c17757c80527f4688a30b7fcded6df83b0f282a3";
-  };
-
   modules.nixos.services.nitter = {
     config,
     pkgs,
@@ -12,7 +7,7 @@
   }: {
     services.nitter = {
       enable = true;
-      package = inputs.nixpkgs-nitter.legacyPackages.${pkgs.stdenv.hostPlatform.system}.nitter;
+      package = inputs.nix-assets.packages.${pkgs.stdenv.hostPlatform.system}.nitter;
       redisCreateLocally = true;
       sessionsFile = config.security.nix-secrets.secrets."nitter-sessions.jsonl".path;
       preferences = {
