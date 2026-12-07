@@ -25,7 +25,7 @@ in {
         self.modules.nixos.terminal.nvim
       ];
 
-    system.stateVersion = "26.05";
+    system.stateVersion = "25.05";
 
     networking = {
       hostName = "cocytus";

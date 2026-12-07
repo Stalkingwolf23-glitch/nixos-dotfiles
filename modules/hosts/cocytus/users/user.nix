@@ -14,7 +14,7 @@ in {
         self.modules.home.common.git
       ];
 
-    home.stateVersion = "26.05";
+    home.stateVersion = "25.05";
 
     programs.home-manager.enable = true;
     home.shellAliases.penis = "z ~/local/nixos && pnix";
