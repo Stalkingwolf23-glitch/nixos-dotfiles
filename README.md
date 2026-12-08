@@ -5,8 +5,8 @@
 Personal NixOS configuration, flake inputs managed by pnix. Highly opinionated and declarative
 
 [![NixOS](https://img.shields.io/badge/NixOS-unstable-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](https://nixos.org)
-[![pnix](https://img.shields.io/badge/inputs-pnix-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](https://github.com/bunny-systems/pnix)
 [![nix](https://img.shields.io/badge/Nix-Lix-d690e0?style=for-the-badge&logo=nixos&logoColor=white)](https://lix.systems/)
+[![pnix](https://img.shields.io/badge/inputs-pnix-5277C3?style=for-the-badge)](https://github.com/bunny-systems/pnix)
 <br>
 [![Umbriel](https://img.shields.io/badge/compositor-Umbriel-89B4FA?style=for-the-badge)](https://github.com/noctalia-dev/umbriel)
 
