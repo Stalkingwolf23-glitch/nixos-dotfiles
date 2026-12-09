@@ -15,7 +15,7 @@
             pnpm --filter @bookorbit/types build
           '';
           src = inputs.bookorbit;
-          version = "3.11.0";
+          version = "3.12.0";
 
           pnpmDeps = old.pnpmDeps.overrideAttrs (_: {
             outputHash = "sha256-EI9TouGwh/+fv5COhS5gAJkvdzwpn5ntvjx7OgzyJqk=";
