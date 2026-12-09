@@ -19,7 +19,6 @@
       lazygit
       smartmontools
       evtest
-      btop
       bat
       moor
       nix-tree
