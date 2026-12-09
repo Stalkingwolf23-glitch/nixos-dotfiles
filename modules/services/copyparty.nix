@@ -58,7 +58,7 @@
     services.tailscale.localServe.copyparty = 3923;
   };
 
-  modules.nixos.mounts.copyparty-mount = { config, ... }: {
+  modules.nixos.mounts.nasmnt = { config, ... }: {
     fileSystems."/mnt/naraka/raurava" = {
       device = "//naraka/raurava";
       fsType = "cifs";
