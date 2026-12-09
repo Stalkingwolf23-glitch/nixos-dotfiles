@@ -1,7 +1,4 @@
-{
-  inputs,
-  ...
-}: {
+{ inputs, ... }: {
   pins.umbriel = {
     url = "https://github.com/noctalia-dev/umbriel";
     ref = "cachix";
@@ -27,10 +24,10 @@
       };
 
       xdg.portal = {
-        config.umbriel.default = [
-          "umbriel"
-          "gtk"
-        ];
+        config.umbriel = {
+          default = [ "umbriel" "gtk" ];
+          "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+        };
       };
     };
   };
