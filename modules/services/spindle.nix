@@ -1,5 +1,5 @@
 {
-  modules.nixos.media.spindle = {
+  modules.nixos.navidrome.spindle = {
     inputs,
     config,
     pkgs,

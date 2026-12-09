@@ -1,6 +1,6 @@
 { self, ... }: {
   modules.nixos.services.navidrome = {
-    imports = [ self.modules.nixos.media.spindle ];
+    imports = [ self.modules.nixos.navidrome.spindle ];
 
     services.navidrome = {
       enable = true;
