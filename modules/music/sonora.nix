@@ -1,25 +1,11 @@
-{ user, ... }: {
-  pins.sonora.url = "https://github.com/sonorahq/sonora";
+{
+  pins.sonora = {
+    url = "https://github.com/sonorahq/sonora";
+    follows.nixpkgs = "nixpkgs";
+  };
 
-  modules.home.music.scrobbler = {
-    pkgs,
-    inputs,
-    ...
-  }: {
+  modules.home.music.sonora = { inputs, ... }: {
     imports = [ inputs.sonora.homeManagerModules.default ];
-    home.packages = with pkgs; [ nicotine-plus ] ++ [ inputs.nix-assets.packages.${pkgs.system}.picard ];
-
-    services.rescrobbled = {
-      enable = true;
-      settings = {
-        "lastfm-key-file" = "/run/nix-secrets/secrets/lastfm_key";
-        "lastfm-secret-file" = "/run/nix-secrets/secrets/lastfm_secret";
-        "listenbrainz-token-file" = "/run/nix-secrets/secrets/listenbrainz";
-
-        "use-track-start-timestamp" = true;
-        "player-ignorelist" = [ "zen.*" ];
-      };
-    };
 
     programs.sonora = {
       enable = true;
@@ -60,41 +46,14 @@
     };
   };
 
-
-  modules.nixos.preservation.music = {
+  modules.nixos.preservation.sonora = { user, ... }: {
     preservation.preserveAt."/persist".users.${user} = {
       directories = [
-        ".config/MusicBrainz"
-        ".config/rescrobbled"
-        ".config/nicotine"
-        ".local/share/nicotine/incomplete"
         ".config/sonora"
         ".local/share/sonora"
         ".cache/sonora/youtube"
         ".cache/sonora/subsonic"
       ];
-      files = [
-        ".local/share/nicotine/downloads.json"
-        ".local/share/nicotine/uploads.json"
-        ".local/share/nicotine/wishlist.json"
-      ];
-    };
-  };
-
-  modules.nixos.secrets.music = {
-    security.nix-secrets.secrets = {
-      lastfm_key = {
-        recipients = [ "cocytus" ];
-        owner = "${user}";
-      };
-      lastfm_secret = {
-        recipients = [ "cocytus" ];
-        owner = "${user}";
-      };
-      listenbrainz = {
-        recipients = [ "cocytus" ];
-        owner = "${user}";
-      };
     };
   };
 }
