@@ -49,15 +49,15 @@
     workspace = [
       {
         name = "Main";
-        output = "DP-1";
+        home_output = "DP-1";
       }
       {
         name = "Browser";
-        output = "HDMI-A-2";
+        home_output = "HDMI-A-2";
       }
       {
         name = "Chat";
-        output = "HDMI-A-2";
+        home_output = "HDMI-A-2";
       }
     ];
   };
