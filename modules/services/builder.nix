@@ -29,6 +29,8 @@
           [[ $state == /* && $state != / ]]
           [[ -r $CREDENTIALS_DIRECTORY/ssh ]]
           [[ -r $CREDENTIALS_DIRECTORY/discord_webapp ]]
+          broadcast=$(ip -j -4 addr show dev enp3s0 |
+          jq -er '.[].addr_info[] | select(.scope == "global") | .broadcast')
 
           source_dir=$state/source
           results=$state/results.json
@@ -169,7 +171,7 @@
           mkdir -p "$source_dir"
           rm -f -- "$results"
           stage=wake
-          wakeonlan -i 192.168.0.255 30:c5:99:7a:06:4e
+          wakeonlan -i "$broadcast" 30:c5:99:7a:06:4e
 
           stage=wait-for-cocytus
           timeout 180 bash -c '
