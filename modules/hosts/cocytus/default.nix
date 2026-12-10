@@ -20,7 +20,7 @@ in {
         self.modules.nixos.cocytus.disko
         self.modules.nixos.cocytus.drives
         self.modules.nixos.cocytus.hardware-configuration
-        self.modules.nixos.mounts.copyparty-mount
+        self.modules.nixos.mounts.nasmnt
         self.modules.nixos.applications.hermes-desktop
         self.modules.nixos.terminal.nvim
       ];
