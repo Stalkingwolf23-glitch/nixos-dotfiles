@@ -6,7 +6,6 @@
         runtimeInputs = with pkgs; [
           config.nix.package
           (callPackage "${inputs.pnix}/package.nix" {})
-          nix-fast-build
           wakeonlan
           coreutils
           git
@@ -34,66 +33,172 @@
 
           source_dir=$state/source
           results=$state/results.json
+          log_dir=$state/logs
           started=$(date --iso-8601=seconds)
           stage=sync
           pins_before=
 
-          notify() {
-              local rc=$1 outcome=SUCCESS failures=none updated_pins='not refreshed' excerpt="" payload webhook
-              if ((rc != 0)); then
-              outcome=FAILED
-              excerpt=$(journalctl --quiet --no-pager --output=cat --lines=20 \
-                  --unit=nightly-build.service --since="$started" 2>/dev/null) || excerpt='Journal unavailable'
-              excerpt=''${excerpt:-No journal output available}
-              if ((''${#excerpt} > 800)); then
-              excerpt=''${excerpt: -800}
+          build_host() {
+              local host=$1 host_rc=0
+              local -a pipeline_status
+
+              printf 'Building %s\n' "$host"
+              if nix build --no-link --print-build-logs --max-jobs 1 --log-format raw-with-logs \
+                  "path:$source_dir#nixosConfigurations.$host.config.system.build.toplevel" \
+                  2>&1 | tee "$log_dir/$host.log"
+              then
+                  host_rc=0
+              else
+                  pipeline_status=("''${PIPESTATUS[@]}")
+                  host_rc=''${pipeline_status[0]}
+                  if ((host_rc == 0)); then
+                      host_rc=''${pipeline_status[1]}
+                  fi
               fi
+
+              jq --arg host "$host" --argjson rc "$host_rc" \
+                  --arg log "$log_dir/$host.log" '
+                  .results += [{attr: $host, success: ($rc == 0), exitCode: $rc, log: $log}]
+              ' "$results" > "$results.tmp"
+              mv -f -- "$results.tmp" "$results"
+              printf 'Build finished: host=%s exit=%s\n' "$host" "$host_rc"
+          }
+
+          send_discord() {
+              local payload=$1 attachment=''${2:-} webhook
+              webhook=$(< "$CREDENTIALS_DIRECTORY/discord_webapp")
+
+              if [[ ! $webhook =~ ^https://(discord\.com|discordapp\.com)/api/webhooks/[0-9]+/[A-Za-z0-9._-]+$ ]]; then
+                  printf 'Discord credential is not a standard webhook URL\n' >&2
+                  return 1
+              fi
+
+              if [[ -n $attachment ]]; then
+                  printf 'url = "%s?wait=true"\n' "$webhook" |
+                      curl --config - --silent --fail --output /dev/null \
+                          --connect-timeout 10 --max-time 60 \
+                          --form-string "payload_json=$payload" \
+                          --form "files[0]=@$attachment;type=text/plain"
+              else
+                  printf 'url = "%s?wait=true"\n' "$webhook" |
+                      curl --config - --silent --fail --output /dev/null \
+                          --connect-timeout 10 --max-time 30 \
+                          --header 'Content-Type: application/json' --data-binary "$payload"
+              fi
+          }
+
+          failure_excerpt() {
+                  jq -Rrs '
+                    def noise:
+                      test("warning:|dependencies of derivation|dependency .* failed|ERROR:nix_fast_build|Nightly build finished:|Main process exited|Failed with result|Failed to start|failed after"; "i");
+                    def root_error:
+                      (noise | not) and
+                      test("(^|[ >:])(error(\\[[^]]+\\])?|fatal|panic):|builder for .*failed|FAILED:|timed out|Connection refused|Could not resolve|Permission denied|command not found|No space left|out of memory|Killed|Traceback"; "i");
+                    split("\n")
+                    | map(gsub("\u001b\\[[0-?]*[ -/]*[@-~]"; "")
+                        | gsub("\u001b\\][^\u0007\u001b]*(\u0007|\u001b\\\\)"; "")
+                        | gsub("[\u0000-\u001f\u007f]"; "") | sub("^[▶⏵✘✓✔[:space:]]+"; ""))
+                    | map(select(length > 0)) as $lines
+                    | [range(0; $lines | length) | select($lines[.] | root_error)] as $errors
+                    | (if ($errors | length) > 0 then
+                        [$lines[] | select(test("failed after"; "i"))][:2] +
+                        [ $errors[] as $i
+                          | range($i; ([($i + 3), ($lines | length)] | min))
+                          | $lines[.] | select(noise | not) ]
+                      else
+                        [$lines[] | select(test("warning:|dependencies of derivation|dependency .* failed"; "i") | not)
+                          | select(test("failed after|ERROR:nix_fast_build|timed out|failed|error:"; "i"))]
+                        | if length > 0 then
+                            ["Root error unavailable in captured output; failure summary:"] + .[:5]
+                          else ["No recognized error; recent output:"] + $lines[-6:] end
+                      end)
+                    | reduce .[] as $line ([]; if index($line) == null then . + [$line] else . end)
+                    | .[:8] | map(if length > 300 then .[:297] + "..." else . end)
+                    | reduce .[] as $line
+                        (""; if (length + ($line | length) + 1) <= 950
+                              then . + (if length > 0 then "\n" else "" end) + $line else . end)
+                    | if length == 0 then "No journal output available" else . end
+                  ' "$1"
+          }
+
+          notify() {
+              local rc=$1 outcome=SUCCESS updated_pins='not refreshed' host_status='build not reached'
+              local payload host host_rc excerpt attachment delivery_rc=0
+              if ((rc != 0)); then
+                  outcome=FAILED
               fi
               if [[ -s $results ]]; then
-              failures=$(jq -r '[.results[] | select(.success == false) | .attr] | unique | join(", ")' "$results") || failures=unknown
-              failures=''${failures:-none}
+                  host_status=$(jq -r '
+                      [.results[] | .attr + ": " +
+                        (if .success then "SUCCESS" else "FAILED (exit " + (.exitCode | tostring) + ")" end)]
+                      | if length == 0 then "build not reached" else join("\n") end
+                  ' "$results") || host_status=unknown
               fi
               if [[ -n $pins_before ]]; then
-              updated_pins=$(jq -r --argjson before "$pins_before" '
-                  .pins as $after
-                  | [($before + $after | keys[]) | select($before[.] != $after[.])]
-                  | join(", ")' "$source_dir/.pnix/pins.lock.json") || updated_pins=null
-              updated_pins=''${updated_pins:-none}
+                  updated_pins=$(jq -r --argjson before "$pins_before" '
+                      .pins as $after
+                      | [($before + $after | keys[]) | select($before[.] != $after[.])]
+                      | join(", ")' "$source_dir/.pnix/pins.lock.json") || updated_pins=unknown
+                  updated_pins=''${updated_pins:-none}
               fi
 
               payload=$(jq -cn --arg outcome "$outcome" --argjson rc "$rc" \
-                  --arg stage "$stage" --arg pins "$updated_pins" --arg failures "$failures" \
+                  --arg stage "$stage" --arg pins "$updated_pins" --arg hosts "$host_status" \
                   --arg started "$started" --arg finished "$(date --iso-8601=seconds)" \
-                  --arg excerpt "$excerpt" \
                   --arg logs "journalctl -u nightly-build.service --since '$started'" '
                   {content: "", allowed_mentions: {parse: []}, embeds: [{
                       title: ("Nightly builds: " + $outcome),
                       color: (if $rc == 0 then 5763719 else 15548997 end),
-                      fields: ([
+                      fields: [
                           {name: "Stage", value: ($stage + " (exit " + ($rc | tostring) + ")"), inline: true},
-                          {name: "Failed targets", value: $failures[:200], inline: true},
+                          {name: "Hosts", value: $hosts[:600], inline: false},
                           {name: "Updated pins", value: $pins[:600], inline: false},
                           {name: "Started", value: $started, inline: true},
-                          {name: "Finished", value: $finished, inline: true}
-                      ] + (if $rc == 0 then [] else [
-                          {name: "Error log (last lines)", value: ("```\n" + ($excerpt | gsub("```"; "~~~")) + "\n```"), inline: false}
-                      ] end) + [
-                          {name: "Full logs on Naraka", value: ("```\n" + $logs + "\n```"), inline: false}
-                      ]),
+                          {name: "Finished", value: $finished, inline: true},
+                          {name: "Full service logs on Naraka", value: ("```\n" + $logs + "\n```"), inline: false}
+                      ],
                       footer: {text: "Naraka • nightly-build.service"},
                       timestamp: $finished
                   }]}' ) || return 1
-              webhook=$(< "$CREDENTIALS_DIRECTORY/discord_webapp")
+              send_discord "$payload" || delivery_rc=1
 
-              if [[ ! $webhook =~ ^https://(discord\.com|discordapp\.com)/api/webhooks/[0-9]+/[A-Za-z0-9._-]+$ ]]; then
-              printf 'Discord credential is not a standard webhook URL\n' >&2
-              return 1
-              fi
+              for host in cocytus naraka; do
+                  [[ -s $results ]] || continue
+                  host_rc=$(jq -r --arg host "$host" '
+                      .results[] | select(.attr == $host and .success == false) | .exitCode
+                  ' "$results") || return 1
+                  [[ -n $host_rc ]] || continue
 
-              printf 'url = "%s"\n' "$webhook" |
-              curl --config - --silent --fail --output /dev/null \
-                  --connect-timeout 10 --max-time 30 \
-                  --header 'Content-Type: application/json' --data-binary "$payload"
+                  attachment=$log_dir/$host.txt
+                  if ! jq -Rr '
+                      gsub("\u001b\\[[0-?]*[ -/]*[@-~]"; "")
+                      | gsub("\u001b\\][^\u0007\u001b]*(\u0007|\u001b\\\\)"; "")
+                      | gsub("[\u0000-\u0008\u000b-\u001f\u007f]"; "")
+                  ' "$log_dir/$host.log" > "$attachment"; then
+                      excerpt='Host log unavailable; consult the service journal.'
+                      attachment=
+                  else
+                      excerpt=$(failure_excerpt "$attachment") || excerpt='Could not extract error; see full log.'
+                      # Stay below Discord upload limits; oversized logs remain on Naraka.
+                      if (( $(stat -c %s "$attachment") > 8000000 )); then
+                          attachment=
+                      fi
+                  fi
+                  payload=$(jq -cn --arg host "$host" --argjson rc "$host_rc" \
+                      --arg excerpt "$excerpt" --arg log "$log_dir/$host.log" \
+                      --arg attached "$attachment" --arg started "$started" '
+                      {content: "", allowed_mentions: {parse: []}, embeds: [{
+                          title: ($host + ": build FAILED (exit " + ($rc | tostring) + ")"),
+                          color: 15548997,
+                          description: ("```\n" + ($excerpt | gsub("```"; "~~~")) + "\n```"),
+                          fields: [{name: "Full host log", inline: false,
+                              value: (if $attached != "" then "Attached (ANSI formatting removed). " else "Not attached. " end)
+                                + "On Naraka: `" + $log + "`"}],
+                          footer: {text: ("Run started " + $started)}
+                      }]}' ) || return 1
+                  send_discord "$payload" "$attachment" || delivery_rc=1
+              done
+              return "$delivery_rc"
           }
 
           publish_report() {
@@ -168,8 +273,8 @@
 
           printf 'Nightly build started: %s\n' "$started"
           [[ ! -L $source_dir ]]
-          mkdir -p "$source_dir"
-          rm -f -- "$results"
+          mkdir -p "$source_dir" "$log_dir"
+          printf '{"results": []}\n' > "$results"
           stage=wake
           wakeonlan -i "$broadcast" 30:c5:99:7a:06:4e
 
@@ -199,12 +304,12 @@
           pnix --project "$source_dir" update --refresh
 
           stage=build
-          nix-fast-build \
-              --nix "$(command -v nix)" --nix-build "$(command -v nix-build)" \
-              --flake "path:$source_dir#nixosConfigurations" \
-              --systems x86_64-linux --max-jobs 1 --eval-workers 1 \
-              --no-nom --result-file "$results" \
-              --select 'configs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) { inherit (configs) cocytus naraka; }'
+          for host in cocytus naraka; do
+              build_host "$host"
+          done
+          if jq -e '.results | any(.success == false)' "$results" > /dev/null; then
+              exit 1
+          fi
 
           stage=complete
         '';
