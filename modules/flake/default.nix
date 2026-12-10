@@ -1,9 +1,9 @@
 {
   pins = {
     nixpkgs = {
-      url = "https://github.com/NixOS/nixpkgs";
-      ref = "nixos-unstable";
-    };
+      url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz";
+      type = "tarball";
+};
     home-manager = {
       url = "https://github.com/nix-community/home-manager";
       follows.nixpkgs = "nixpkgs";
