@@ -3,19 +3,20 @@
     let
       builder = pkgs.writeShellApplication {
         name = "nightly-build";
-        runtimeInputs = [
+        runtimeInputs = with pkgs; [
           config.nix.package
-          (pkgs.callPackage "${inputs.pnix}/package.nix" {})
-          pkgs.nix-fast-build
-          pkgs.wakeonlan
-          pkgs.coreutils
-          pkgs.git
-          pkgs.rsync
-          pkgs.openssh
-          pkgs.curl
-          pkgs.jq
-          pkgs.bash
-          pkgs.systemd
+          (callPackage "${inputs.pnix}/package.nix" {})
+          nix-fast-build
+          wakeonlan
+          coreutils
+          git
+          rsync
+          openssh
+          curl
+          jq
+          bash
+          systemd
+          iproute2
         ];
         text = ''
           #!/usr/bin/env bash
