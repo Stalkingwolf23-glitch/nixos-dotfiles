@@ -474,105 +474,130 @@
     "ProfileSectionsAPI" = {
       "enabled" = true;
     };
-    "Questify" = {
-      "acknowledgedNotices" = {};
-      "allowChangingDangerousSettings" = true;
-      "autoCompleteQuestTypes" = {
-        "ACHIEVEMENT_IN_ACTIVITY" = true;
-        "PLAY_ACTIVITY" = true;
-        "PLAY_ON_DESKTOP" = true;
-        "PLAY_ON_PLAYSTATION" = true;
-        "PLAY_ON_XBOX" = true;
-        "WATCH_VIDEO" = true;
-        "WATCH_VIDEO_ON_MOBILE" = true;
-      };
-      "autoCompleteQuestsSimultaneously" = true;
-      "claimedSubsort" = "Claimed DESC";
-      "completeVideoQuestsQuicker" = true;
-      "disableAccountPanelPromo" = true;
-      "disableAccountPanelQuestProgress" = false;
-      "disableFriendsListPromo" = true;
-      "disableMembersListPromo" = true;
-      "disableOrbsAndQuestsBadges" = false;
-      "disableQuestsEverything" = false;
-      "disableRelocationNotices" = true;
-      "disableSponsoredBanner" = false;
-      "enabled" = true;
-      "expiredSubsort" = "Expiring DESC";
-      "ignoredQuestIDs" = {
-        "questIDs" = [];
-      };
-      "ignoredSubsort" = "Recent DESC";
-      "isOnQuestsPage" = true;
-      "lastQuestPageFilters" = {};
-      "lastQuestPageSort" = "questify";
-      "makeMobileVideoQuestsDesktopCompatible" = true;
-      "migrationVersion" = 1;
-      "newExcludedQuestAlertSound" = null;
-      "newExcludedQuestAlertVolume" = 100;
-      "newQuestAlertSound" = "discodo";
-      "newQuestAlertVolume" = 100;
-      "notifyOnNewExcludedQuests" = false;
-      "notifyOnNewQuests" = true;
-      "notifyOnQuestComplete" = true;
-      "preventVideoQuestsPausing" = false;
-      "questButtonBadgeColor" = 2842239;
-      "questButtonBadgeCount" = 1;
-      "questButtonDisplay" = "always";
-      "questButtonIncludedTypes" = {
-        "1" = false;
-        "2" = false;
-        "3" = true;
-        "4" = true;
-        "5" = true;
-        "ACHIEVEMENT_IN_ACTIVITY" = false;
-        "ACHIEVEMENT_IN_GAME" = false;
-        "PLAY_ACTIVITY" = false;
-        "PLAY_ON_DESKTOP" = false;
-        "PLAY_ON_DESKTOP_V2" = false;
-        "PLAY_ON_PLAYSTATION" = false;
-        "PLAY_ON_XBOX" = false;
-        "STREAM_ON_DESKTOP" = true;
-        "WATCH_VIDEO" = true;
-        "WATCH_VIDEO_ON_MOBILE" = true;
-      };
-      "questButtonIndicator" = "both";
-      "questButtonLeftClickAction" = "open-quests";
-      "questButtonMiddleClickAction" = "plugin-settings";
-      "questButtonRightClickAction" = "context-menu";
-      "questCompletedAlertSound" = "bop_message1";
-      "questCompletedAlertVolume" = 100;
-      "questFetchInterval" = 2700;
-      "questOrder" = [
-        "UNCLAIMED"
-        "CLAIMED"
-        "IGNORED"
-        "EXPIRED"
-      ];
-      "questTileClaimedColor" = {
-        "color" = 6105983;
-        "enabled" = true;
-      };
-      "questTileExpiredColor" = {
-        "color" = 2368553;
-        "enabled" = true;
-      };
-      "questTileGradient" = "intense";
-      "questTileIgnoredColor" = {
-        "color" = 8334124;
-        "enabled" = true;
-      };
-      "questTilePreload" = true;
-      "questTileUnclaimedColor" = {
-        "color" = 2842239;
-        "enabled" = true;
-      };
-      "rememberQuestPageFilters" = true;
-      "rememberQuestPageSort" = true;
-      "resumeInterruptedQuests" = true;
-      "resumeQuestIDs" = {};
-      "unclaimedSubsort" = "Expiring ASC";
+    "Questify" =
+	let
+		rewards = [ "1" "2" "3" "4" "5" ];
+		tasks = [
+			"ACHIEVEMENT_IN_ACTIVITY"
+			"ACHIEVEMENT_IN_GAME"
+			"PLAY_ACTIVITY"
+			"PLAY_ON_DESKTOP"
+			"PLAY_ON_DESKTOP_V2"
+			"PLAY_ON_PLAYSTATION"
+			"PLAY_ON_XBOX"
+			"STREAM_ON_DESKTOP"
+			"WATCH_VIDEO"
+			"WATCH_VIDEO_ON_MOBILE"
+		];
+		# Orbs + watching videos only.
+		includedCombinations = [
+			"4:WATCH_VIDEO"
+			"4:WATCH_VIDEO_ON_MOBILE"
+		];
+		excludedCombinations = builtins.concatMap
+			(reward:
+				builtins.filter
+					(combination: !(builtins.elem combination includedCombinations))
+					(map (task: "${reward}:${task}") tasks))
+			rewards;
+	in
+	{
+		"enabled" = true;
+		"migrationVersion" = 2;
+    "acknowledgedNotices" = {
+      "quest-ban-warning-2026-08-07" = true;
+      "quest-ban-warning-2026-08-26" = true;
     };
+		# Quest features.
+		"disableQuestsEverything" = false;
+		"disableSponsoredBanner" = true;
+		"disableAccountPanelPromo" = true;
+		"disableAccountPanelQuestProgress" = false;
+		"disableOrbsAndQuestsBadges" = false;
+		"disableFriendsListPromo" = true;
+		"disableMembersListPromo" = true;
+		# Preserve existing dangerous-setting choices.
+		"allowChangingDangerousSettings" = true;
+		"resumeInterruptedQuests" = true;
+		"makeMobileVideoQuestsDesktopCompatible" = true;
+		"completeVideoQuestsQuicker" = true;
+		"preventVideoQuestsPausing" = false;
+		# Do not newly enable automatic enrollment/completion.
+		"autoEnrollQuests" = false;
+		"autoCompleteQuests" = true;
+		"staggerSequentialAutoCompletes" = true;
+		"autoCompleteQuestsSimultaneously" = false;
+		"autoCompleteQuestCombinations" = includedCombinations;
+		"hideNonAutoCompletableQuests" = false;
+		# Exclude everything except Orbs + watching.
+		"preventNotificationCombinations" = excludedCombinations;
+		"preventNotificationTerms" = "";
+		"hiddenQuestCombinations" = excludedCombinations;
+		"hiddenQuestTerms" = "";
+		# Hide quests after their reward has been claimed.
+		"hiddenQuestStatuses" = [
+			"CLAIMED"
+		];
+		# Quest button.
+		"questButtonDisplay" = "always";
+		"questButtonIndicator" = "both";
+		"questButtonBadgeColor" = 2842239;
+		"questButtonBadgeCount" = 1;
+		"questButtonLeftClickAction" = "open-quests";
+		"questButtonMiddleClickAction" = "plugin-settings";
+		"questButtonRightClickAction" = "context-menu";
+		# Notifications.
+		"notifyOnNewQuests" = false;
+		"notifyOnNewExcludedQuests" = false;
+		"notifyOnQuestComplete" = true;
+		"questFetchInterval" = 2700;
+		"newQuestAlertSound" = "discodo";
+		"newQuestAlertVolume" = 100;
+		"newExcludedQuestAlertSound" = null;
+		"newExcludedQuestAlertVolume" = 100;
+		"questCompletedAlertSound" = "bop_message1";
+		"questCompletedAlertVolume" = 100;
+		# Quest tiles.
+		"questTileGradient" = "intense";
+		"questTilePreload" = true;
+		"questTileUnclaimedColor" = {
+			"color" = 2842239;
+			"enabled" = true;
+		};
+		"questTileClaimedColor" = {
+			"color" = 6105983;
+			"enabled" = true;
+		};
+		"questTileIgnoredColor" = {
+			"color" = 8334124;
+			"enabled" = true;
+		};
+		"questTileExpiredColor" = {
+			"color" = 2368553;
+			"enabled" = true;
+		};
+		# Quest ordering and remembered page settings.
+		"questOrder" = [
+			"UNCLAIMED"
+			"CLAIMED"
+			"IGNORED"
+			"EXPIRED"
+		];
+		"unclaimedSubsort" = "Expiring ASC";
+		"claimedSubsort" = "Claimed DESC";
+		"ignoredSubsort" = "Recent DESC";
+		"expiredSubsort" = "Expiring DESC";
+		"rememberQuestPageFilters" = true;
+		"rememberQuestPageSort" = true;
+		"lastQuestPageFilters" = {};
+		"lastQuestPageSort" = "questify";
+		# Existing runtime-state fields.
+		"isOnQuestsPage" = true;
+		"ignoredQuestIDs" = {
+			"questIDs" = [];
+		};
+		"resumeQuestIDs" = {};
+	};
     "ReactErrorDecoder" = {
       "enabled" = true;
     };
@@ -908,6 +933,9 @@
       "enabled" = true;
       "disableNotifications" = true;
       "alsoHideIgnoredUsers" = false;
+    };
+    "FlattenCopyServerInfo" = {
+      "enabled" = true;
     };
   };
 }
