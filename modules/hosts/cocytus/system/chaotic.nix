@@ -14,7 +14,5 @@
       nyx-overlay
       nyx-registry
     ];
-
-    nixpkgs.config.allowUnfree = true;
   };
 }

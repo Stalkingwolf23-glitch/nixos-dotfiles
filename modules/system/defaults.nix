@@ -8,6 +8,7 @@
       dix
       (pkgs.callPackage "${inputs.pnix}/package.nix" {})
     ];
+    nixpkgs.config.allowUnfree = true;
 
     environment.localBinInPath = true;
 
