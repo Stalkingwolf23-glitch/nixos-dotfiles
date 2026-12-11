@@ -51,7 +51,7 @@
     services.tailscale.localServe.spindle = 3590;
   };
 
-  modules.nixos.naraka-secrets.spindle-secrets = {
+  modules.nixos.naraka-secrets.spindle = {
     security.nix-secrets.secrets = {
       spindle-env.recipients = [ "naraka" ];
     };

@@ -30,7 +30,7 @@
     services.tailscale.localServe.nitter = 8080;
   };
 
-  modules.nixos.naraka-secrets.nitter-secrets = {
+  modules.nixos.naraka-secrets.nitter = {
     security.nix-secrets.secrets = {
       "nitter-sessions.jsonl".recipients = [ "naraka" ];
     };
