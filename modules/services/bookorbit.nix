@@ -18,7 +18,7 @@
           version = "3.12.0";
 
           pnpmDeps = old.pnpmDeps.overrideAttrs (_: {
-            outputHash = "sha256-EI9TouGwh/+fv5COhS5gAJkvdzwpn5ntvjx7OgzyJqk=";
+            outputHash = "sha256-5J3axHZsGDFgnaJ31Nw50bW/byM92DkUZOGdkd6nAIM=";
           });
         });
       environment = {
