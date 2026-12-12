@@ -25,7 +25,6 @@
       ./_extensions.nix
       ./_keybinds.nix
       ./_mods.nix
-      ./_pins.nix
       ./_search-engine.nix
       ./_settings.nix
       ./_spaces.nix
