@@ -37,55 +37,6 @@
 
       "A+ /raurava/music - - - - u:navidrome:r-X,d:u:navidrome:r-x"
     ];
-
-    services.samba = {
-      enable = true;
-      openFirewall = false;
-      settings = {
-        global = {
-          "server min protocol" = "SMB3_00";
-          "map to guest" = "Never";
-        };
-        raurava = {
-          path = "/raurava";
-          "read only" = "no";
-          "guest ok" = "no";
-          "valid users" = "${user}";
-        };
-      };
-    };
-    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 445 ];
     services.tailscale.localServe.copyparty = 3923;
-  };
-
-  modules.nixos.mounts.nasmnt = { config, ... }: {
-    fileSystems."/mnt/naraka/raurava" = {
-      device = "//naraka/raurava";
-      fsType = "cifs";
-      options = [
-        "x-gvfs-show"
-        "x-gvfs-name=Raurava"
-        "_netdev"
-        "noauto"
-        "x-systemd.automount"
-        "x-systemd.requires=tailscaled.service"
-        "vers=3.1.1"
-        "credentials=${config.security.nix-secrets.secrets.naraka-smb.path}"
-        "uid=${user}"
-        "gid=users"
-        "nosuid"
-        "nodev"
-      ];
-    };
-  };
-
-  modules.nixos.cocytus-secrets.nasmnt-secrets = {
-    security.nix-secrets.secrets = {
-      naraka-smb = {
-        recipients = [ "cocytus" ];
-        owner = "root";
-        mode = "0400";
-      };
-    };
   };
 }
