@@ -13,10 +13,10 @@
     imports = [ inputs.umbriel.nixosModules.default ];
 
     config = lib.mkIf (config.compositor == "umbriel") {
-      nix.settings.extra-substituters = [ "https://umbriel.cachix.org" ];
-      nix.settings.extra-trusted-public-keys = [
-        "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
-      ];
+    nix.settings = {
+      extra-substituters = [ "https://noctalia.cachix.org" ];
+      extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+    };
 
       programs.umbriel = {
         enable = true;
