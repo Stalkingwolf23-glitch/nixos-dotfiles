@@ -20,11 +20,11 @@
             Bookorbit = {
               icon = "bookorbit.png";
               href = "https://bookorbit.tail090b60.ts.net";
-              widget = {
-                type = "bookorbit";
-                url = "https://bookorbit.tail090b60.ts.net";
-                key = "{{HOMEPAGE_VAR_BOOKORBIT_API_KEY}}";
-              };
+              # widget = {
+              #   type = "bookorbit";
+              #   url = "https://bookorbit.tail090b60.ts.net";
+              #   key = "{{HOMEPAGE_VAR_BOOKORBIT_API_KEY}}";
+              # };
             };
           }
           {
@@ -64,6 +64,12 @@
                   }
                 ];
               };
+            };
+          }
+          {
+            Openclaw = {
+              icon = "sh-openclaw.svg";
+              href = "https://openclaw.tail090b60.ts.net/";
             };
           }
         ];
