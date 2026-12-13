@@ -14,7 +14,6 @@ in {
         self.modules.nixos.cache.cachy-cache
         self.modules.nixos.naraka.disko
         self.modules.nixos.naraka.drives
-        self.modules.nixos.applications.hermes
         self.modules.nixos.build.builder
       ];
     system.stateVersion = "26.11";
@@ -45,7 +44,7 @@ in {
       self.modules.nixos.hosts.naraka
       {
         home-manager.users.${user} = {
-          imports = [ self.modules.home.services.hermes ];
+          imports = [ self.modules.home.openclaw ];
           home.stateVersion = "26.11";
         };
       }
