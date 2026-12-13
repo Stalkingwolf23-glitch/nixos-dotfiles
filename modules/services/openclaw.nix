@@ -33,7 +33,10 @@
         config = {
           plugins = {
             load.paths = [ "${inputs.openclaw.packages.${pkgs.stdenv.hostPlatform.system}.openclaw-runtime-plugin-parallel}" ];
-            entries.parallel.enabled = true;
+            entries = {
+              parallel.enabled = true;
+              device-pair.config.publicUrl = "wss://openclaw.tail090b60.ts.net";
+            };
           };
           agents = {
             defaults = {
