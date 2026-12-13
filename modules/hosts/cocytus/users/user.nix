@@ -9,10 +9,8 @@ in {
       ++ attrValues self.modules.home.music
       ++ attrValues self.modules.home.compositor
       ++ attrValues self.modules.home.gaming
-      ++ [
-        self.modules.home.cocytus.syncthing
-        self.modules.home.common.git
-      ];
+      ++ attrValues self.modules.home.desktop
+      ++ attrValues self.modules.home.cocytus;
 
     home.stateVersion = "25.05";
 

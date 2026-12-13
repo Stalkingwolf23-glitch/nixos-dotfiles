@@ -3,6 +3,7 @@
     environment.systemPackages = with pkgs; [
       r2modman
       faugus-launcher
+      steamtinkerlaunch
     ];
   };
 

@@ -11,7 +11,6 @@ in {
       ++ [
         self.modules.nixos.users.user
         self.modules.nixos.boot.x86-boot
-        self.modules.nixos.cache.cachy-cache
         self.modules.nixos.naraka.disko
         self.modules.nixos.naraka.drives
         self.modules.nixos.build.builder

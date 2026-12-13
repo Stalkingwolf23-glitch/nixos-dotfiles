@@ -1,5 +1,5 @@
 {
-  modules.home.applications.xdg = {
+  modules.home.desktop.xdg = {
     xdg.userDirs = {
       enable = true;
       desktop = null;

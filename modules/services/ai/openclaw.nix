@@ -40,7 +40,7 @@
           };
           agents = {
             defaults = {
-              model.primary = "openai/gpt-6.1-sol";
+              model.primary = "openai/gpt-6.2-sol";
               userTimezone = "Asia/Singapore";
             };
             entries.main.newSessionPermissionMode = "guarded";

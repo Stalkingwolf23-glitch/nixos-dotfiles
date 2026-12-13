@@ -2,14 +2,8 @@
   modules.home.applications.misc = { pkgs, ... }: {
     home.packages = with pkgs; [
       # moonlight-qt # Just for streaming from laptop when needed
-      wlr-randr
-      pamixer
-      pavucontrol
-      wl-clipboard
       easyeffects
       libappindicator
-      playerctl
-      steamtinkerlaunch
       zathura
       zsh
       qimgv

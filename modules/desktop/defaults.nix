@@ -9,7 +9,11 @@
       xdg-utils
       egl-wayland
       brightnessctl
-      catppuccin-papirus-folders
+      wlr-randr
+      pamixer
+      pavucontrol
+      wl-clipboard
+      playerctl
     ];
 
     programs.dconf.enable = true;

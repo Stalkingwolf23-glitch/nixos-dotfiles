@@ -1,4 +1,4 @@
-{ user, ... }: {
+{ user, self, ... }: {
   modules.nixos.build.builder = { config, pkgs, inputs, ... }:
     let
       builder = pkgs.writeShellApplication {
@@ -315,6 +315,9 @@
         '';
       };
     in {
+      # Imported for the builder to be able to access the cache
+      imports = [ self.modules.nixos.cache.cachy-cache ];
+
       systemd.services.nightly-build = {
         description = "Refresh pins and build hosts";
         wants = [ "network-online.target" ];

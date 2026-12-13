@@ -1,5 +1,5 @@
 {
-  modules.home.common.git = { config, pkgs, ... }: {
+  modules.home.terminal.git = { config, pkgs, ... }: {
     home.packages = [ pkgs.git ];
     programs.git = {
       enable = true;
