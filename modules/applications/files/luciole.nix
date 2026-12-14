@@ -1,7 +1,7 @@
 {
   pins.luciole = {
     url = "https://github.com/noctalia-dev/luciole";
-    ref = "cachix";
+    release = "*";
   };
 
   modules.home.applications.luciole = {inputs, ...}: {

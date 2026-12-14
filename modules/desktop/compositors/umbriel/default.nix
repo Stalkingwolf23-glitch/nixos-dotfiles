@@ -1,7 +1,7 @@
 { inputs, ... }: {
   pins.umbriel = {
     url = "https://github.com/noctalia-dev/umbriel";
-    ref = "cachix";
+    release = "*";
   };
 
   modules.nixos.compositor.umbriel = {

@@ -1,6 +1,7 @@
 {
   pins.sonora = {
     url = "https://github.com/sonorahq/sonora";
+    release = "*";
   };
 
   modules.home.music.sonora = { inputs, ... }: {
