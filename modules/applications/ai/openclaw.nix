@@ -8,6 +8,7 @@
       directories = [
         ".config/ai.openclaw.linux"
         ".local/share/ai.openclaw.linux"
+        ".openclaw"
       ];
     };
   };
