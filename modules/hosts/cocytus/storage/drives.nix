@@ -20,5 +20,24 @@
         "x-gvfs-show"
       ];
     };
+
+    boot.supportedFilesystems = [ "fuse.sshfs" ];
+
+    fileSystems."/mnt/naraka" = {
+      device = "stalkingwolf@naraka:/raurava/";
+      fsType = "fuse.sshfs";
+      options = [
+        "_netdev"
+        "x-systemd.automount"
+        "x-gvfs-hide"
+        "BatchMode=yes"
+        "StrictHostKeyChecking=yes"
+        "allow_other"
+        "default_permissions"
+        "uid=1000"
+        "gid=100"
+        "umask=0077"
+      ];
+    };
   };
 }
