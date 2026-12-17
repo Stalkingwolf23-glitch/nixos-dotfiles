@@ -4,6 +4,7 @@
       r2modman
       faugus-launcher
       steamtinkerlaunch
+      moonlight-qt
     ];
   };
 

@@ -1,7 +1,6 @@
 {
   modules.home.applications.misc = { pkgs, ... }: {
     home.packages = with pkgs; [
-      # moonlight-qt # Just for streaming from laptop when needed
       easyeffects
       libappindicator
       zathura
