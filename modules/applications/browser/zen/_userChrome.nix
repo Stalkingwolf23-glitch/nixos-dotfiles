@@ -44,6 +44,10 @@
         }
 
         /* fix zenppuccin sidebar transparency */
+        :root:not([zen-compact-mode="true"]) #navigator-toolbox {
+          background-color: transparent !important;
+        }
+
         :root:not([zen-compact-mode="true"]) #navigator-toolbox
           :is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) {
           background-color: transparent !important;
