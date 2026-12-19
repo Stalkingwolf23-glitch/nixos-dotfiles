@@ -1,7 +1,7 @@
-{ user, ... }: {
+{ inputs, ... }: {
   programs.zen-browser.profiles."default" = {
     userChrome = ''
-      @import "/home/${user}/.cache/noctalia/zen-browser/zen-userChrome.css";
+        @import url("file://${inputs.zenppuccin}/userChrome.css")
 
         /*################ADDITIONAL CUSTOMIZATIONS###########*/
         /* Hide the audio playing and muted icons in tabs */
@@ -43,5 +43,10 @@
           text-align: center !important;
         }
     '';
+  };
+
+  settings = {
+    "zenppuccin.dark-flavor" = "mocha";
+    "zenppuccin.accent" = "blue";
   };
 }

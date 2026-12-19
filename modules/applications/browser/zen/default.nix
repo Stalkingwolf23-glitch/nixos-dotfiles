@@ -12,6 +12,10 @@
       url = "https://github.com/yokoffing/Betterfox";
       flake = false;
     };
+    zenppuccin = {
+      url = "https://github.com/avodahrwx/zenppuccin";
+      flake = false;
+    };
   };
 
   modules.home.applications.zen = { inputs, ... }: {
