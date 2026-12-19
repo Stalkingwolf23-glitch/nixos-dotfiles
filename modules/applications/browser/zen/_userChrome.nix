@@ -42,12 +42,19 @@
         #urlbar:not([focused]) .urlbar-input {
           text-align: center !important;
         }
+
+        /* fix zenppuccin sidebar transparency */
+        :root:not([zen-compact-mode="true"]) #navigator-toolbox
+          :is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) {
+          background-color: transparent !important;
+          box-shadow: none !important;
+        }
     '';
 
     settings = {
       "zenppuccin.dark-flavor" = "mocha";
       "zenppuccin.accent" = "blue";
+      "zenppuccin.translucency" = "subtle";
     };
   };
-
 }
