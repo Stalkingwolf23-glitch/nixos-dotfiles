@@ -16,6 +16,7 @@
         ".local/share/faugus-launcher"
         ".config/faugus-launcher"
         ".local/share/umu"
+        ".config/Moonlight Game Streaming Project"
       ];
     };
   };
