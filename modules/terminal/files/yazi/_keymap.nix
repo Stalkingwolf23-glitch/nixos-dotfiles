@@ -53,11 +53,6 @@
           desc = "Opens lazygit";
         }
         {
-          on = "u";
-          run = "plugin restore";
-          desc = "Restore last deleted file/folder";
-        }
-        {
           on = "R";
           run = "plugin omni-trash";
           desc = "Open Trash";

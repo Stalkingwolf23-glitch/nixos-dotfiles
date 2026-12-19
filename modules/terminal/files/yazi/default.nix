@@ -18,7 +18,6 @@
         "yatline-catppuccin" = pkgs.yaziPlugins.yatline-catppuccin;
         "yatline-githead" = pkgs.yaziPlugins.yatline-githead;
         "rich-preview" = pkgs.yaziPlugins.rich-preview;
-        "restore" = pkgs.yaziPlugins.restore;
         "omni-trash" = pkgs.yaziPlugins.omni-trash;
         "full-border" = pkgs.yaziPlugins.full-border;
         "lazygit" = pkgs.yaziPlugins.lazygit;
