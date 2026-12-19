@@ -9,7 +9,7 @@
 
     security.auditd.enable = true;
     security.audit = {
-      enable = "lock";
+      enable = true;
       rules = [
         "-w /etc/sudoers -p wa -k sudoers_changes"
         "-w /etc/ssh/sshd_config -p wa -k sshd_config"
