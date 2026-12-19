@@ -7,11 +7,6 @@ let
 	install = "${pkgs.coreutils}/bin/install";
 in
 {
-	programs.zen-browser.profiles.default.settings = {
-		"zenppuccin.dark-flavor" = "mocha";
-		"zenppuccin.accent" = "blue";
-	};
-
 	home.activation.zenppuccinContent = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
 		chrome=${lib.escapeShellArg chrome}
 		run ${install} -D -T -m 0644 "${src}/userContent.css" "$chrome/userContent.css"
