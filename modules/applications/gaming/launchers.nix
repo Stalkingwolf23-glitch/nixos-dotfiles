@@ -4,6 +4,7 @@
       r2modman
       faugus-launcher
       steamtinkerlaunch
+      moonlight-qt
     ];
   };
 
@@ -15,6 +16,7 @@
         ".local/share/faugus-launcher"
         ".config/faugus-launcher"
         ".local/share/umu"
+        ".config/Moonlight Game Streaming Project"
       ];
     };
   };

@@ -40,7 +40,10 @@
           };
           agents = {
             defaults = {
-              model.primary = "openai/gpt-6.2-sol";
+              model = {
+                primary = "openai/gpt-6.2-sol";
+                "openai/gpt-6.2-sol".agentRuntime.id = "openclaw";
+              };
               userTimezone = "Asia/Singapore";
             };
             entries.main.newSessionPermissionMode = "guarded";

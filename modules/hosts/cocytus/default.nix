@@ -32,6 +32,11 @@ in {
       interfaces.eno1.wakeOnLan.enable = true;
     };
 
+    programs.ssh.knownHosts."naraka-tailscale" = {
+        hostNames = [ "naraka" ];
+        publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO9DoPTce3HBAbWytU53l/8R/qJEieCz7+SVHZqaLk8x";
+      };
+
     users.users.${user} = {
       hashedPasswordFile = config.security.nix-secrets.secrets.password_hash.path;
       extraGroups = [

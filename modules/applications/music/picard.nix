@@ -7,6 +7,7 @@
     preservation.preserveAt."/persist".users.${user} = {
       directories = [
         ".config/MusicBrainz"
+        ".local/share/MusicBrainz/Picard/plugins3"
       ];
     };
   };

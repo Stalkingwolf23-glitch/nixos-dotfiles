@@ -1,8 +1,8 @@
 {
   pins = {
     nixpkgs = {
-      url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz";
-      type = "tarball";
+      type = "channel";
+      channel = "nixpkgs-unstable";
 };
     home-manager = {
       url = "https://github.com/nix-community/home-manager";
