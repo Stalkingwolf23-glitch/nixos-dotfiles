@@ -1,7 +1,7 @@
-{ user, ... }: {
+{ inputs, ... }: {
   programs.zen-browser.profiles."default" = {
     userChrome = ''
-      @import "/home/${user}/.cache/noctalia/zen-browser/zen-userChrome.css";
+        @import url("file://${inputs.zenppuccin}/userChrome.css");
 
         /*################ADDITIONAL CUSTOMIZATIONS###########*/
         /* Hide the audio playing and muted icons in tabs */
@@ -42,6 +42,19 @@
         #urlbar:not([focused]) .urlbar-input {
           text-align: center !important;
         }
+
+        /* fix zenppuccin sidebar transparency */
+        :root:not([zen-compact-mode="true"]) #navigator-toolbox
+          :is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) {
+          background-color: transparent !important;
+          box-shadow: none !important;
+        }
     '';
+
+    settings = {
+      "zenppuccin.dark-flavor" = "mocha";
+      "zenppuccin.accent" = "blue";
+      "zenppuccin.translucency" = "subtle";
+    };
   };
 }

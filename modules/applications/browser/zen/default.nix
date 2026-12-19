@@ -12,8 +12,8 @@
       url = "https://github.com/yokoffing/Betterfox";
       flake = false;
     };
-    catppuccin-zen-sine = {
-      url = "https://github.com/Cole-Abbott/catppuccin-zen-sine";
+    zenppuccin = {
+      url = "https://github.com/avodahrwx/zenppuccin";
       flake = false;
     };
   };
