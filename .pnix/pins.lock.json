@@ -24,17 +24,17 @@
       "owner": "kamadorueda",
       "repo": "alejandra",
       "url": "https://github.com/kamadorueda/alejandra",
-      "rev": "f9bccc84bf452c470020eea1da3f18e766e9dd32",
+      "rev": "ca59c1448f2629c2950beb9d5aedd86b3039f665",
       "ref": "HEAD",
-      "hash": "sha256-Uj3Fh18EyGYDsOkJZk3KZ6yNW3gM1Ab109o4PCT3vQw=",
-      "lastModified": 1797621702,
+      "hash": "sha256-CJO2R6hQXqkFpcwoIhQvyVaXXmZ/gxWg+4fG+FW5h64=",
+      "lastModified": 1797714954,
       "follows": {
         "nixpkgs": "nixpkgs"
       },
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/kamadorueda/alejandra/archive/f9bccc84bf452c470020eea1da3f18e766e9dd32.tar.gz",
-        "hash": "sha256-Uj3Fh18EyGYDsOkJZk3KZ6yNW3gM1Ab109o4PCT3vQw="
+        "url": "https://github.com/kamadorueda/alejandra/archive/ca59c1448f2629c2950beb9d5aedd86b3039f665.tar.gz",
+        "hash": "sha256-CJO2R6hQXqkFpcwoIhQvyVaXXmZ/gxWg+4fG+FW5h64="
       }
     },
     "betterfox": {
@@ -60,15 +60,15 @@
       "owner": "bookorbit",
       "repo": "bookorbit",
       "url": "https://github.com/bookorbit/bookorbit",
-      "rev": "8142ae303e65ee8ac9aa5036c8da6146cf1c4afd",
+      "rev": "6faf2bf89fc58df9622c30a3b9efac506d7c6032",
       "ref": "HEAD",
-      "hash": "sha256-8KPt8MIQhfx0H5AxSmmMk/ym+vpn25g0vcieWZNZyDM=",
-      "lastModified": 1797655597,
+      "hash": "sha256-YhFE9OqTty4mH6iSMK770zlczLOaWByp7C2UvPdPRE8=",
+      "lastModified": 1797699262,
       "flake": false,
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/bookorbit/bookorbit/archive/8142ae303e65ee8ac9aa5036c8da6146cf1c4afd.tar.gz",
-        "hash": "sha256-8KPt8MIQhfx0H5AxSmmMk/ym+vpn25g0vcieWZNZyDM="
+        "url": "https://github.com/bookorbit/bookorbit/archive/6faf2bf89fc58df9622c30a3b9efac506d7c6032.tar.gz",
+        "hash": "sha256-YhFE9OqTty4mH6iSMK770zlczLOaWByp7C2UvPdPRE8="
       }
     },
     "bootvine": {
@@ -77,17 +77,17 @@
       "owner": "wvhulle",
       "repo": "bootvine",
       "url": "https://codeberg.org/wvhulle/bootvine",
-      "rev": "30ba5be2463375023d332dd284a37e05d5b2b113",
+      "rev": "02ab052d81fac3f55aad471259899e597ad0c3d2",
       "ref": "HEAD",
-      "hash": "sha256-JKDqKtyzf3o9dSrBEPJ89GvzD9Ie4s2DB9eQtT6D1cc=",
-      "lastModified": 1797426583,
+      "hash": "sha256-3htusxP7NLK4/PxaxOWNyE90zRZdsrCn8fANHHQUiy0=",
+      "lastModified": 1797711753,
       "follows": {
         "nixpkgs": "nixpkgs"
       },
       "fetch": {
         "kind": "tarball",
-        "url": "https://codeberg.org/wvhulle/bootvine/archive/30ba5be2463375023d332dd284a37e05d5b2b113.tar.gz",
-        "hash": "sha256-JKDqKtyzf3o9dSrBEPJ89GvzD9Ie4s2DB9eQtT6D1cc="
+        "url": "https://codeberg.org/wvhulle/bootvine/archive/02ab052d81fac3f55aad471259899e597ad0c3d2.tar.gz",
+        "hash": "sha256-3htusxP7NLK4/PxaxOWNyE90zRZdsrCn8fANHHQUiy0="
       }
     },
     "disko": {
@@ -115,17 +115,17 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "url": "https://github.com/nix-community/home-manager",
-      "rev": "6249d08823f93dc35cb6fdfaeab58acce9de216a",
+      "rev": "3c830b3ed879d0919da958ec9f3e30ab54e736bc",
       "ref": "HEAD",
-      "hash": "sha256-c9rrvbLgGgexQwot/5DPVymKy+qTZk0YuGo+g38OV9I=",
-      "lastModified": 1797631142,
+      "hash": "sha256-vsrt3LMW0FZYh1oYJD2IWq3IHsS3ec9Js1DhaBrWd3U=",
+      "lastModified": 1797701612,
       "follows": {
         "nixpkgs": "nixpkgs"
       },
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/nix-community/home-manager/archive/6249d08823f93dc35cb6fdfaeab58acce9de216a.tar.gz",
-        "hash": "sha256-c9rrvbLgGgexQwot/5DPVymKy+qTZk0YuGo+g38OV9I="
+        "url": "https://github.com/nix-community/home-manager/archive/3c830b3ed879d0919da958ec9f3e30ab54e736bc.tar.gz",
+        "hash": "sha256-vsrt3LMW0FZYh1oYJD2IWq3IHsS3ec9Js1DhaBrWd3U="
       }
     },
     "lanzaboote": {
@@ -167,7 +167,7 @@
     "nix-assets": {
       "type": "git",
       "url": "ssh://git@github.com/Stalkingwolf23-glitch/nix-assets.git",
-      "rev": "73d3f5f099de178896c11778b66403a61fa8a564",
+      "rev": "f708c28eb3c82291192c640017eb21c17ce238c6",
       "ref": "main",
       "follows": {
         "nixpkgs": "nixpkgs"
@@ -175,7 +175,7 @@
       "fetch": {
         "kind": "git",
         "url": "ssh://git@github.com/Stalkingwolf23-glitch/nix-assets.git",
-        "rev": "73d3f5f099de178896c11778b66403a61fa8a564",
+        "rev": "f708c28eb3c82291192c640017eb21c17ce238c6",
         "ref": "main"
       }
     },
@@ -398,18 +398,18 @@
       "owner": "0xc000022070",
       "repo": "zen-browser-flake",
       "url": "https://github.com/0xc000022070/zen-browser-flake",
-      "rev": "2e27449e3ca1550adde849956ac91284d6c13a1b",
+      "rev": "f4df68259f265513ade93948c1e44b99947a1b13",
       "ref": "beta",
-      "hash": "sha256-N9EsT9fDfc4i9XtcPgtedXXsgvvCHXayUJEZDqlxlEQ=",
-      "lastModified": 1797605202,
+      "hash": "sha256-al4wL+1zoTAuaikOXM4fCxU01U4uaFD/6Rdy9Lca+tk=",
+      "lastModified": 1797694948,
       "follows": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs"
       },
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/0xc000022070/zen-browser-flake/archive/2e27449e3ca1550adde849956ac91284d6c13a1b.tar.gz",
-        "hash": "sha256-N9EsT9fDfc4i9XtcPgtedXXsgvvCHXayUJEZDqlxlEQ="
+        "url": "https://github.com/0xc000022070/zen-browser-flake/archive/f4df68259f265513ade93948c1e44b99947a1b13.tar.gz",
+        "hash": "sha256-al4wL+1zoTAuaikOXM4fCxU01U4uaFD/6Rdy9Lca+tk="
       }
     },
     "zenppuccin": {
