@@ -60,15 +60,15 @@
       "owner": "bookorbit",
       "repo": "bookorbit",
       "url": "https://github.com/bookorbit/bookorbit",
-      "rev": "6faf2bf89fc58df9622c30a3b9efac506d7c6032",
+      "rev": "f60904b1afa3b8dc7f4fe8b8e75a2f5c282403b1",
       "ref": "HEAD",
-      "hash": "sha256-YhFE9OqTty4mH6iSMK770zlczLOaWByp7C2UvPdPRE8=",
-      "lastModified": 1797699262,
+      "hash": "sha256-gAiuLq1vppPj6hdUAJNc6nkqlRh7qby1grqOWlTnoRU=",
+      "lastModified": 1797728752,
       "flake": false,
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/bookorbit/bookorbit/archive/6faf2bf89fc58df9622c30a3b9efac506d7c6032.tar.gz",
-        "hash": "sha256-YhFE9OqTty4mH6iSMK770zlczLOaWByp7C2UvPdPRE8="
+        "url": "https://github.com/bookorbit/bookorbit/archive/f60904b1afa3b8dc7f4fe8b8e75a2f5c282403b1.tar.gz",
+        "hash": "sha256-gAiuLq1vppPj6hdUAJNc6nkqlRh7qby1grqOWlTnoRU="
       }
     },
     "bootvine": {
@@ -167,7 +167,7 @@
     "nix-assets": {
       "type": "git",
       "url": "ssh://git@github.com/Stalkingwolf23-glitch/nix-assets.git",
-      "rev": "f708c28eb3c82291192c640017eb21c17ce238c6",
+      "rev": "cb7c36c528dda08bbe4a3a2c7d117aba6b1944fa",
       "ref": "main",
       "follows": {
         "nixpkgs": "nixpkgs"
@@ -175,7 +175,7 @@
       "fetch": {
         "kind": "git",
         "url": "ssh://git@github.com/Stalkingwolf23-glitch/nix-assets.git",
-        "rev": "f708c28eb3c82291192c640017eb21c17ce238c6",
+        "rev": "cb7c36c528dda08bbe4a3a2c7d117aba6b1944fa",
         "ref": "main"
       }
     },
@@ -185,14 +185,14 @@
       "owner": "xddxdd",
       "repo": "nix-cachyos-kernel",
       "url": "https://github.com/xddxdd/nix-cachyos-kernel",
-      "rev": "cd6730c07eab26c13c4f62755ed25b9c66263085",
+      "rev": "c2cd0f8905daa90e9baa3bd8dd93be8a82355573",
       "ref": "release",
-      "hash": "sha256-nkK7C3q/sobXGHkqxXOHxdOxSFHlIlihbC1OWzNNaIs=",
-      "lastModified": 1797629261,
+      "hash": "sha256-sU8q6oYL6OP97LaX0pifdPN421wntTiNghNd+PYyA8o=",
+      "lastModified": 1797712870,
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/xddxdd/nix-cachyos-kernel/archive/cd6730c07eab26c13c4f62755ed25b9c66263085.tar.gz",
-        "hash": "sha256-nkK7C3q/sobXGHkqxXOHxdOxSFHlIlihbC1OWzNNaIs="
+        "url": "https://github.com/xddxdd/nix-cachyos-kernel/archive/c2cd0f8905daa90e9baa3bd8dd93be8a82355573.tar.gz",
+        "hash": "sha256-sU8q6oYL6OP97LaX0pifdPN421wntTiNghNd+PYyA8o="
       }
     },
     "nix-index-database": {
@@ -347,15 +347,15 @@
       "owner": "Rolv-Apneseth",
       "repo": "rgd",
       "url": "https://github.com/Rolv-Apneseth/rgd",
-      "rev": "9b1508537fc74a1de34a3611b649e0aa4ad4bee6",
+      "rev": "395b3d3b8196faaeb249141bf8a20cafa12de97c",
       "ref": "HEAD",
-      "hash": "sha256-hh0hQA/bfJTJuH7jhD56DONfidKr+/T9/UXTPes661w=",
-      "lastModified": 1790719885,
+      "hash": "sha256-IcWtSwidnPfE+N75KKrZTJyjQO8aiLhpY7TUOXYhVrI=",
+      "lastModified": 1797721431,
       "flake": false,
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/Rolv-Apneseth/rgd/archive/9b1508537fc74a1de34a3611b649e0aa4ad4bee6.tar.gz",
-        "hash": "sha256-hh0hQA/bfJTJuH7jhD56DONfidKr+/T9/UXTPes661w="
+        "url": "https://github.com/Rolv-Apneseth/rgd/archive/395b3d3b8196faaeb249141bf8a20cafa12de97c.tar.gz",
+        "hash": "sha256-IcWtSwidnPfE+N75KKrZTJyjQO8aiLhpY7TUOXYhVrI="
       }
     },
     "sonora": {
