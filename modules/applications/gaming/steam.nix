@@ -14,7 +14,7 @@
 
     programs.steam = {
       enable = true;
-      package = pkgs.steamWithMillennium.override {
+      package = pkgs.steam.override {
         extraEnv = {
           MANGOHUD = "1";
           PROTON_DXVK_LOWLATENCY = "1";
