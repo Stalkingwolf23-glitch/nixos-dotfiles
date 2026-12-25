@@ -1,0 +1,104 @@
+{
+  # pins.hyprsplit = {
+  #   url = "https://github.com/shezdy/hyprsplit";
+  #   follows.nixpkgs = "nixpkgs";
+  # };
+
+  # Follows nixpkgs hyrpland instead of flake for stability
+  modules.nixos.compositor.hyprland = {
+    config,
+    lib,
+    ...
+  }: {
+    config = lib.mkIf (config.compositor == "hyprland") {
+      nix.settings.extra-substituters = [ "https://hyprland.cachix.org" ];
+      nix.settings.extra-trusted-public-keys = [
+        "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+      ];
+
+      programs.hyprland.enable = true;
+
+      xdg.portal = {
+        config.common.default = [
+          "hyprland"
+          "gtk"
+        ];
+      };
+    };
+  };
+
+  modules.home.compositor.hyprland = {
+    config,
+    lib,
+    pkgs,
+    ...
+  }: {
+    imports = [
+      ./_keybinds.nix
+      ./_layouts.nix
+      ./_appearance.nix
+      ./_rules.nix
+      ./_monitors.nix
+      ./_animations.nix
+      ./_autostart.nix
+      ./plugins/_hyprsplit.nix
+    ];
+
+    config = lib.mkIf (config.compositor == "hyprland") {
+      wayland.windowManager.hyprland = {
+        enable = true;
+        package = null;
+        portalPackage = null;
+        xwayland.enable = true;
+        systemd.enable = true;
+        configType = "lua";
+        settings = {
+          env = [
+            {
+              _args = [
+                "QT_STYLE_OVERRIDE"
+                "kvantum"
+              ];
+            }
+            {
+              _args = [
+                "QT_QPA_PLATFORMTHEME"
+                "qt6ct"
+              ];
+            }
+            {
+              _args = [
+                "QT_PLUGIN_PATH"
+                "${config.home.profileDirectory}/${pkgs.qt5.qtbase.qtPluginPrefix}:${config.home.profileDirectory}/${pkgs.qt6.qtbase.qtPluginPrefix}"
+              ];
+            }
+          ];
+          config = [
+            {
+              _args = [
+                {
+                  misc = {
+                    force_default_wallpaper = 0;
+                    disable_hyprland_logo = true;
+                  };
+                }
+              ];
+            }
+          ];
+        };
+      };
+    };
+
+    options.hyprland.workspaceCount = lib.mkOption {
+      type = lib.types.ints.positive;
+      default = 5;
+      description = "Number of workspaces assigned to each monitor by hyprsplit.";
+    };
+
+    options.hyprland.hyprLua = lib.mkOption {
+      type = lib.types.raw;
+      default = lib.generators.mkLuaInline;
+      internal = true;
+    };
+  };
+}

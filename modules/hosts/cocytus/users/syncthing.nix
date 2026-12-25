@@ -1,0 +1,43 @@
+{ user, ... }: {
+  modules.home.cocytus.syncthing = {
+    services.syncthing = {
+      enable = true;
+      settings = {
+        devices = {
+          "Phone" = {
+            id = "L2UJYUN-UHG2CPD-B5TSAZE-6JKBGXX-REQFW5K-G7U3QTP-EV4R3UD-V725YQO";
+          };
+        };
+        folders = {
+          Comics = {
+            label = "Comics";
+            path = "/home/${user}/Documents/sync/Comics";
+            id = "tygcc-vkduz";
+            devices = [ "Phone" ];
+          };
+          Wallpapers = {
+            label = "Wallpapers";
+            path = "/home/${user}/Documents/sync/Wallpapers";
+            id = "m2kja-39hpz";
+            devices = [ "Phone" ];
+          };
+          Misc = {
+            label = "Misc";
+            path = "/home/${user}/Documents/sync/Misc";
+            id = "05cv7-te2a8";
+            devices = [ "Phone" ];
+          };
+        };
+      };
+    };
+  };
+
+  modules.nixos.preservation.syncthing = {
+    preservation.preserveAt."/persist".users.${user} = {
+      directories = [
+        "Documents/sync"
+        ".config/syncthing"
+      ];
+    };
+  };
+}

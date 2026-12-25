@@ -1,0 +1,38 @@
+{
+  modules.nixos.services.nitter = {
+    config,
+    pkgs,
+    inputs,
+    ...
+  }: {
+    services.nitter = {
+      enable = true;
+      package = inputs.nix-assets.packages.${pkgs.stdenv.hostPlatform.system}.nitter;
+      redisCreateLocally = true;
+      sessionsFile = config.security.nix-secrets.secrets."nitter-sessions.jsonl".path;
+      preferences = {
+        autoplayGifs = false;
+        hideTweetStats = true;
+      };
+      server = {
+        address = "127.0.0.1";
+        port = 8080;
+        hostname = "Nitter";
+        https = false;
+      };
+    };
+
+    services.tailscale.extraUpFlags = [ "--advertise-tags=tag:nitter" ];
+    systemd.services.nitter.serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "5s";
+    };
+    services.tailscale.localServe.nitter = 8080;
+  };
+
+  modules.nixos.naraka-secrets.nitter = {
+    security.nix-secrets.secrets = {
+      "nitter-sessions.jsonl" = { };
+    };
+  };
+}

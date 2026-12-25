@@ -1,0 +1,9 @@
+{
+  modules.home.desktop.env = {
+    home.sessionVariables = {
+      NIXOS_OZONE_WL = "1";
+      NIXOS_XDG_OPEN_USE_PORTAL = "1";
+      APP2UNIT_SLICES = "a=app-graphical.slice b=background-graphical.slice s=session-graphical.slice";
+    };
+  };
+}
