@@ -30,6 +30,7 @@ in {
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBgaw6BukZP98yFopZ0pQMOh/JoP/CSBb+X/jwlPFhTt stalkingwolf@cocytus"
       ];
+      linger = true;
     };
     security.sudo.wheelNeedsPassword = false;
     boot.kernelParams = [ "zfs.zfs_arc_max=2147483648" ];

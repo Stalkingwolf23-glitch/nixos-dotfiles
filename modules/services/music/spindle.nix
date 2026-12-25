@@ -53,7 +53,7 @@
 
   modules.nixos.naraka-secrets.spindle = {
     security.nix-secrets.secrets = {
-      spindle-env.recipients = [ "naraka" ];
+      spindle-env = { };
     };
   };
 }

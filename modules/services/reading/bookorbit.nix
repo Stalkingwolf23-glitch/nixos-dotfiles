@@ -38,7 +38,7 @@
 
   modules.nixos.naraka-secrets.bookorbit-secrets = {
     security.nix-secrets.secrets = {
-      bookorbit-env.recipients = [ "naraka" ];
+      bookorbit-env = { };
     };
   };
 }

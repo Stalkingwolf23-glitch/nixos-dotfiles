@@ -15,18 +15,9 @@
 
   modules.nixos.secrets.rescrobbled = {
     security.nix-secrets.secrets = {
-      lastfm_key = {
-        recipients = [ "cocytus" ];
-        owner = "${user}";
-      };
-      lastfm_secret = {
-        recipients = [ "cocytus" ];
-        owner = "${user}";
-      };
-      listenbrainz = {
-        recipients = [ "cocytus" ];
-        owner = "${user}";
-      };
+      lastfm_key = { };
+      lastfm_secret = { };
+      listenbrainz = { };
     };
   };
 

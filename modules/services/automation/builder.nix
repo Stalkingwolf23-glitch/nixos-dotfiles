@@ -368,8 +368,8 @@
 
   modules.nixos.naraka-secrets.builder-secrets = {
     security.nix-secrets.secrets = {
-      discord_webapp.recipients = [ "naraka" ];
-      ssh.recipients = [ "naraka" ];
+      discord_webapp = { };
+      ssh = { };
     };
   };
 }

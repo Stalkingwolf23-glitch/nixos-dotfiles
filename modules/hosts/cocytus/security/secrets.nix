@@ -12,21 +12,13 @@
       storage = ../../../../secrets/cocytus;
       identityPaths = [ "/persist/secrets/age/keys.txt" ];
       recipientAliases.cocytus = "age1pn9g5yf9k6406f2h4hwjc9asr579997yxvddurljk5zq8cvmjyzsw2l77q";
+      defaultOwner = "${user}";
+      defaultRecipients = [ "cocytus " ];
 
       secrets = {
-        github_token = {
-          recipients = [ "cocytus" ];
-          owner = "${user}";
-        };
-        password_hash = {
-          recipients = [ "cocytus" ];
-          neededForUsers = true;
-        };
-        ssh_id_ed25519 = {
-          recipients = [ "cocytus" ];
-          owner = "${user}";
-          mode = "0600";
-        };
+        github_token = { };
+        password_hash = { };
+        ssh_id_ed25519 = { mode = "0600"; };
       };
     };
     programs.ssh.extraConfig = ''

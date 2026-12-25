@@ -4,7 +4,7 @@
     follows.nixpkgs = "nixpkgs";
   };
 
-  modules.nixos.naraka-secrets.base = { inputs, ... }: {
+  modules.nixos.naraka-secrets.base = { inputs, user, ... }: {
     imports = [ inputs.nix-secrets.nixosModules.default ];
 
     security.nix-secrets = {
@@ -12,6 +12,8 @@
       storage = ../../../secrets/naraka;
       identityPaths = [ "/var/lib/nix-secrets/age-key.txt" ];
       recipientAliases.naraka = "age1dsgdqfy2wcunxxfa54j4qmrg59ewt5uvyqdhn4zjgayhngha4uhqyehw22";
+      defaultOwner = "${user}";
+      defaultRecipients = [ "naraka" ];
     };
   };
 }

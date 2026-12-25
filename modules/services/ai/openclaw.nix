@@ -98,11 +98,7 @@
 
   modules.nixos.naraka-secrets.openclaw = {
     security.nix-secrets.secrets = {
-      openclaw-token = {
-        recipients = [ "naraka" ];
-        owner = "${user}";
-        mode = "0400";
-      };
+      openclaw-token = { mode = "0400"; };
     };
   };
 }

@@ -17,7 +17,7 @@
 
   modules.nixos.naraka-secrets.homepage-secrets = {
     security.nix-secrets.secrets = {
-      homepage-env.recipients = [ "naraka" ];
+      homepage-env = { };
     };
   };
 }

@@ -32,7 +32,7 @@
 
   modules.nixos.naraka-secrets.nitter = {
     security.nix-secrets.secrets = {
-      "nitter-sessions.jsonl".recipients = [ "naraka" ];
+      "nitter-sessions.jsonl" = { };
     };
   };
 }
