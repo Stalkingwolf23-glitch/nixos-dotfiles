@@ -78,17 +78,17 @@
       "owner": "wvhulle",
       "repo": "bootvine",
       "url": "https://codeberg.org/wvhulle/bootvine",
-      "rev": "c80030d53946f17fa78511da3a09ce7967961b5c",
+      "rev": "6f4d7ccc07c740f08e863e6a4b1ac81137b02825",
       "ref": "HEAD",
-      "hash": "sha256-dGlDIJiJZTvetj0fDOligbjW5ApC0OcQefs9636oXo8=",
-      "lastModified": 1798048366,
+      "hash": "sha256-SuxqOBAbERZLHlXMtaRoHf6+jsOpDfC/1tNfSMnVAjs=",
+      "lastModified": 1798070470,
       "follows": {
         "nixpkgs": "nixpkgs"
       },
       "fetch": {
         "kind": "tarball",
-        "url": "https://codeberg.org/wvhulle/bootvine/archive/c80030d53946f17fa78511da3a09ce7967961b5c.tar.gz",
-        "hash": "sha256-dGlDIJiJZTvetj0fDOligbjW5ApC0OcQefs9636oXo8="
+        "url": "https://codeberg.org/wvhulle/bootvine/archive/6f4d7ccc07c740f08e863e6a4b1ac81137b02825.tar.gz",
+        "hash": "sha256-SuxqOBAbERZLHlXMtaRoHf6+jsOpDfC/1tNfSMnVAjs="
       }
     },
     "disko": {
@@ -171,17 +171,17 @@
       "owner": "LucasOe",
       "repo": "millennium-nix",
       "url": "https://github.com/LucasOe/millennium-nix",
-      "rev": "041a5f3f37dd13882fddb1b43e2f3f9795caa704",
+      "rev": "a4dd212de4792b14036979f58f9261a6284d260c",
       "ref": "HEAD",
-      "hash": "sha256-823Qvj2mryMtUJ2Dx6jyStZ0e9gHjTCKeNOISh7lCtI=",
-      "lastModified": 1798090270,
+      "hash": "sha256-ggFj5rP8DEXLCmaIlowsthP+sgIB4R7qY318xSBtIpc=",
+      "lastModified": 1798175698,
       "follows": {
         "nixpkgs": "nixpkgs"
       },
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/LucasOe/millennium-nix/archive/041a5f3f37dd13882fddb1b43e2f3f9795caa704.tar.gz",
-        "hash": "sha256-823Qvj2mryMtUJ2Dx6jyStZ0e9gHjTCKeNOISh7lCtI="
+        "url": "https://github.com/LucasOe/millennium-nix/archive/a4dd212de4792b14036979f58f9261a6284d260c.tar.gz",
+        "hash": "sha256-ggFj5rP8DEXLCmaIlowsthP+sgIB4R7qY318xSBtIpc="
       }
     },
     "nix-assets": {
@@ -205,14 +205,14 @@
       "owner": "xddxdd",
       "repo": "nix-cachyos-kernel",
       "url": "https://github.com/xddxdd/nix-cachyos-kernel",
-      "rev": "37750c18142eba750d2aae05c279b0ca446c93a8",
+      "rev": "70bd3dadd8a7f919029743463e5256865c00b23d",
       "ref": "release",
-      "hash": "sha256-SnUiJ3BMsY8YNljRtdzpBNJUh6/AHb5/JuJpVLjoOVA=",
-      "lastModified": 1798064234,
+      "hash": "sha256-2liMWpyZrp/mq1OVZ93TomMK7CzCnGRvG+BHn9dKmiM=",
+      "lastModified": 1798150888,
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/xddxdd/nix-cachyos-kernel/archive/37750c18142eba750d2aae05c279b0ca446c93a8.tar.gz",
-        "hash": "sha256-SnUiJ3BMsY8YNljRtdzpBNJUh6/AHb5/JuJpVLjoOVA="
+        "url": "https://github.com/xddxdd/nix-cachyos-kernel/archive/70bd3dadd8a7f919029743463e5256865c00b23d.tar.gz",
+        "hash": "sha256-2liMWpyZrp/mq1OVZ93TomMK7CzCnGRvG+BHn9dKmiM="
       }
     },
     "nix-index-database": {
@@ -273,17 +273,17 @@
       "owner": "NotAShelf",
       "repo": "nvf",
       "url": "https://github.com/NotAShelf/nvf",
-      "rev": "4c963ff4b6daef0ea57fe6a2e10ebc9e5b07e9d6",
+      "rev": "eddbe3036b445226e258c069a79312fe4635b6f6",
       "ref": "HEAD",
-      "hash": "sha256-FLakDeFqDwIC3eVns09p7IZgRsb3RhBaRRDr1aXnC/s=",
-      "lastModified": 1797563930,
+      "hash": "sha256-/PgaLvJ+pQE1vzpFeGuCKaWp3Q4vJSiclBrtifpPiHc=",
+      "lastModified": 1798203465,
       "follows": {
         "nixpkgs": "nixpkgs"
       },
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/NotAShelf/nvf/archive/4c963ff4b6daef0ea57fe6a2e10ebc9e5b07e9d6.tar.gz",
-        "hash": "sha256-FLakDeFqDwIC3eVns09p7IZgRsb3RhBaRRDr1aXnC/s="
+        "url": "https://github.com/NotAShelf/nvf/archive/eddbe3036b445226e258c069a79312fe4635b6f6.tar.gz",
+        "hash": "sha256-/PgaLvJ+pQE1vzpFeGuCKaWp3Q4vJSiclBrtifpPiHc="
       }
     },
     "openclaw": {
