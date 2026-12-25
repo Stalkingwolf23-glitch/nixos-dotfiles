@@ -20,6 +20,8 @@
           protondb
           protondb-library-badges
           size-on-disk
+          steam-librarian
+          steam-easygrid
         ];
 
         extensions = [
@@ -33,6 +35,8 @@
             "protondb"
             "protondb-library-badges"
             "size-on-disk"
+            "steam-librarian"
+            "steam-easygrid"
           ];
           themes = {
             activeTheme = "graphite-steam";
