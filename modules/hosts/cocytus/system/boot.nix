@@ -42,5 +42,10 @@
     };
     environment.systemPackages = [ pkgs.sbctl ];
     services.bootvine.enable = true;
+
+    systemd.services.wpa_supplicant = {
+      requires = [ "sys-devices-virtual-misc-rfkill.device" ];
+      after = [ "sys-devices-virtual-misc-rfkill.device" ];
+    };
   };
 }
