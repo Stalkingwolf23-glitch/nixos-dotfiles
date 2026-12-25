@@ -2,6 +2,7 @@
   pins.bookorbit = {
     url = "https://github.com/bookorbit/bookorbit";
     flake = false;
+    release = "*";
   };
 
   modules.nixos.services.bookorbit = { config, pkgs, inputs, ... }: {
