@@ -14,6 +14,10 @@
       recipientAliases.naraka = lib.removeSuffix "\n" (builtins.readFile ../../../secrets/naraka/naraka.age.pub);
       defaultOwner = "${user}";
       defaultRecipients = [ "naraka" ];
+
+      secrets = {
+        signing-key = { };
+      };
     };
   };
 }

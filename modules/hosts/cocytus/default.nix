@@ -46,8 +46,10 @@ in {
         "hermes"
       ];
     };
-    nix.settings.trusted-users = [ "@wheel" ];
-
+    nix.settings = {
+      trusted-users = [ "@wheel" ];
+      extra-trusted-public-keys = [ "naraka-1:yLPT2brutnHB2iKlRhxuLJS3m1p05hrUZtgT+wpa3J0=" ];
+    };
     environment.systemPackages = [ pkgs.home-manager ];
   };
   nixosConfigurations.cocytus = inputs.nixpkgs.lib.nixosSystem {
