@@ -4,14 +4,14 @@
     follows.nixpkgs = "nixpkgs";
   };
 
-  modules.nixos.cocytus-secrets.base = { inputs, config, user, ... }: {
+  modules.nixos.cocytus-secrets.base = { inputs, config, user, lib, ... }: {
     imports = [ inputs.nix-secrets.nixosModules.default ];
 
     security.nix-secrets = {
       enable = true;
       storage = ../../../../secrets/cocytus;
-      identityPaths = [ "/persist/secrets/age/keys.txt" ];
-      recipientAliases.cocytus = "age1pn9g5yf9k6406f2h4hwjc9asr579997yxvddurljk5zq8cvmjyzsw2l77q";
+      identityPaths = [ "/persist/secrets/age/cocytus.txt" ];
+      recipientAliases.cocytus = lib.removeSuffix "\n" (builtins.readFile ../../../../secrets/cocytus/cocytus.age.pub);
       defaultOwner = "${user}";
       defaultRecipients = [ "cocytus " ];
 

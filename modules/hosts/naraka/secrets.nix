@@ -4,14 +4,14 @@
     follows.nixpkgs = "nixpkgs";
   };
 
-  modules.nixos.naraka-secrets.base = { inputs, user, ... }: {
+  modules.nixos.naraka-secrets.base = { inputs, user, lib, ... }: {
     imports = [ inputs.nix-secrets.nixosModules.default ];
 
     security.nix-secrets = {
       enable = true;
       storage = ../../../secrets/naraka;
-      identityPaths = [ "/var/lib/nix-secrets/age-key.txt" ];
-      recipientAliases.naraka = "age1dsgdqfy2wcunxxfa54j4qmrg59ewt5uvyqdhn4zjgayhngha4uhqyehw22";
+      identityPaths = [ "/var/lib/nix-secrets/naraka.txt" ];
+      recipientAliases.naraka = lib.removeSuffix "\n" (builtins.readFile ../../../secrets/naraka/naraka.age.pub);
       defaultOwner = "${user}";
       defaultRecipients = [ "naraka" ];
     };
