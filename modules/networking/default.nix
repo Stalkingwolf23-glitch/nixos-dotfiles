@@ -30,7 +30,6 @@
 
     environment.systemPackages = [
       pkgs.nextdns
-      pkgs.wpa_supplicant
     ];
   };
 }
