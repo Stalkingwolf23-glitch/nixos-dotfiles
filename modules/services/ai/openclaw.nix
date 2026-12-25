@@ -98,7 +98,10 @@
 
   modules.nixos.naraka-secrets.openclaw = {
     security.nix-secrets.secrets = {
-      openclaw-token = { mode = "0400"; };
+      openclaw-token = { 
+        mode = "0400";
+        generator.hex.length = 64;
+      };
     };
   };
 }
