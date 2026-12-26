@@ -24,17 +24,17 @@
       "owner": "kamadorueda",
       "repo": "alejandra",
       "url": "https://github.com/kamadorueda/alejandra",
-      "rev": "30c2a44aec98da8cde77c83c68e5f1de445813d4",
+      "rev": "a290acafc6c5c2f312f8d19ffb5e68254a69ae83",
       "ref": "HEAD",
-      "hash": "sha256-c6syPMe2mclqWrTdpjwwKBySOqtqMSsIbwvk8e1/jII=",
-      "lastModified": 1798045889,
+      "hash": "sha256-OvCYT64Qd3k9Bs3rDh+gw+gfv0zWyq9lU1gIaQ5X4oo=",
+      "lastModified": 1798227497,
       "follows": {
         "nixpkgs": "nixpkgs"
       },
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/kamadorueda/alejandra/archive/30c2a44aec98da8cde77c83c68e5f1de445813d4.tar.gz",
-        "hash": "sha256-c6syPMe2mclqWrTdpjwwKBySOqtqMSsIbwvk8e1/jII="
+        "url": "https://github.com/kamadorueda/alejandra/archive/a290acafc6c5c2f312f8d19ffb5e68254a69ae83.tar.gz",
+        "hash": "sha256-OvCYT64Qd3k9Bs3rDh+gw+gfv0zWyq9lU1gIaQ5X4oo="
       }
     },
     "betterfox": {
@@ -116,17 +116,17 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "url": "https://github.com/nix-community/home-manager",
-      "rev": "46141248e1f027240150fe3c140c25ec66523efa",
+      "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
       "ref": "HEAD",
-      "hash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY=",
-      "lastModified": 1798081427,
+      "hash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
+      "lastModified": 1798249372,
       "follows": {
         "nixpkgs": "nixpkgs"
       },
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/nix-community/home-manager/archive/46141248e1f027240150fe3c140c25ec66523efa.tar.gz",
-        "hash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY="
+        "url": "https://github.com/nix-community/home-manager/archive/b6cc56a63aff4bbf35f9b147820d3ff55a4acdce.tar.gz",
+        "hash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4="
       }
     },
     "lanzaboote": {
@@ -418,18 +418,18 @@
       "owner": "0xc000022070",
       "repo": "zen-browser-flake",
       "url": "https://github.com/0xc000022070/zen-browser-flake",
-      "rev": "740861e0cf729d9cde7288bb9d2ab403ba21b989",
+      "rev": "381367fc438b09f7b01c13d70a459e46ccdf4de5",
       "ref": "beta",
-      "hash": "sha256-kL++s227tJdg7x/pz6OfDANA9kM/Ysgqd8ps+fnCHGg=",
-      "lastModified": 1798070494,
+      "hash": "sha256-Lwo1QngGoScfLQkmcUl9FvT8jxcRMZJuJV9/oeZAXzY=",
+      "lastModified": 1798224762,
       "follows": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs"
       },
       "fetch": {
         "kind": "tarball",
-        "url": "https://github.com/0xc000022070/zen-browser-flake/archive/740861e0cf729d9cde7288bb9d2ab403ba21b989.tar.gz",
-        "hash": "sha256-kL++s227tJdg7x/pz6OfDANA9kM/Ysgqd8ps+fnCHGg="
+        "url": "https://github.com/0xc000022070/zen-browser-flake/archive/381367fc438b09f7b01c13d70a459e46ccdf4de5.tar.gz",
+        "hash": "sha256-Lwo1QngGoScfLQkmcUl9FvT8jxcRMZJuJV9/oeZAXzY="
       }
     },
     "zenppuccin": {
