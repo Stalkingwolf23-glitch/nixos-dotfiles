@@ -36,7 +36,7 @@ in {
     boot.kernelParams = [ "zfs.zfs_arc_max=2147483648" ];
     zramSwap.enable = true;
 
-    nix.settings.secret-key-files = [ config.security-nix.secrets.signing-key.path ];
+    nix.settings.secret-key-files = [ config.security.nix-secrets.secrets.signing-key.path ];
   };
 
   nixosConfigurations.naraka = inputs.nixpkgs.lib.nixosSystem {
