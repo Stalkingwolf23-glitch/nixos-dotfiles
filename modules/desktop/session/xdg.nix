@@ -5,6 +5,8 @@
       desktop = null;
       videos = null;
       music = null;
+
+      setSessionVariables = false;
     };
 
     xdg.mimeApps = {
