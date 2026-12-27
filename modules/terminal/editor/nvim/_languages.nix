@@ -11,6 +11,7 @@
         toml
         markdown
         markdown_inline
+        rust
       ];
     };
     lsp = {
@@ -29,6 +30,7 @@
         yaml-language-server.enable = true;
         taplo.enable = true;
         marksman.enable = true;
+        rust-analyzer.enable = true;
       };
 
       servers = {
@@ -39,6 +41,7 @@
         yaml-language-server.filetypes = [ "yaml" "yaml.docker-compose" "yaml.gitlab" ];
         taplo.filetypes = [ "toml" ];
         marksman.filetypes = [ "markdown" "markdown.mdx" ];
+        rust-analyzer.filetypes = [ "rust" ];
 
         nixd.settings.nixd = {
           nixpkgs.expr = ''(builtins.getFlake "/home/stalkingwolf/local/nixos").nixosConfigurations.cocytus.pkgs'';
