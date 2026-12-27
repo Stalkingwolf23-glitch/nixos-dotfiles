@@ -18,6 +18,7 @@
 
     colors.overview = {
       background_tint = "#18182530";
+      workspace_background = "#00000000";
     };
 
     appearance = {

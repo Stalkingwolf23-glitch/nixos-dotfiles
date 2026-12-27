@@ -45,6 +45,7 @@
       ./_layout.nix
       ./_output.nix
       ./_rules.nix
+      ./_overview.nix
     ];
 
     config = lib.mkIf (config.compositor == "umbriel") {
