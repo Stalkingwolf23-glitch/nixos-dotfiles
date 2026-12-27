@@ -1,7 +1,6 @@
 {
   modules.home.terminal.tools = { pkgs, ... }: {
     home.packages = with pkgs; [
-      gallery-dl
       cava
       zip
       unzip
