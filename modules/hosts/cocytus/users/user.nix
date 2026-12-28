@@ -35,6 +35,7 @@ in {
         "local"
         ".ssh"
         ".cache/thumbnails"
+        ".config/dconf"
       ];
 
       files = [ ".windows-serial" ];
