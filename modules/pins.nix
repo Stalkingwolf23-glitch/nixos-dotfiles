@@ -3,6 +3,11 @@
     nixpkgs = {
       type = "channel";
       channel = "nixpkgs-unstable";
+      importable = true;
+      patches = [{
+        pr = 607625;
+        repo = "https://github.com/NixOS/nixpkgs";
+      }];
 };
     home-manager = {
       url = "https://github.com/nix-community/home-manager";
