@@ -9,14 +9,12 @@
     services.bookorbit = {
       enable = true;
       package =
-        (pkgs.bookorbit.override {
-          pnpm_11 = pkgs.pnpm_12;
-        }).overrideAttrs (old: {
+        pkgs.bookorbit.overrideAttrs (old: {
           preBuild = (old.preBuild or "") + ''
             pnpm --filter @bookorbit/types build
           '';
           src = inputs.bookorbit;
-          version = "3.13.0";
+          version = "3.14.0";
 
           pnpmDeps = old.pnpmDeps.overrideAttrs (_: {
             outputHash = "sha256-5J3axHZsGDFgnaJ31Nw50bW/byM92DkUZOGdkd6nAIM=";
