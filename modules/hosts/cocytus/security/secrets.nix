@@ -13,7 +13,7 @@
       identityPaths = [ "/persist/secrets/age/cocytus.txt" ];
       recipientAliases.cocytus = lib.removeSuffix "\n" (builtins.readFile ../../../../secrets/cocytus/cocytus.age.pub);
       defaultOwner = "${user}";
-      defaultRecipients = [ "cocytus " ];
+      defaultRecipients = [ "cocytus" ];
 
       secrets = {
         github_token = { };
